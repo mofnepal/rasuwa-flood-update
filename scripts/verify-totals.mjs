@@ -540,12 +540,39 @@ for (const plan of plans) {
     x.actions.length,
   );
   check(
-    `${label}: every dated deadline names its month`,
-    x.actions.filter(
-      (a) => a.deadline.kind !== 'month_end' || (a.deadline.bs_year && a.deadline.bs_month),
-    ).length,
+    `${label}: every dated deadline names its date`,
+    x.actions.filter((a) => {
+      const due = a.deadline;
+      if (due.kind === 'month_end') return due.bs_year && due.bs_month;
+      if (due.kind === 'from_date') return due.bs_year && due.bs_month && due.bs_day;
+      if (due.kind === 'within_days') return due.days && due.due_ad;
+      return true;
+    }).length,
     x.actions.length,
   );
+  // "Within n days" is counted from the plan's own date, on Nepal's calendar.
+  const issuedDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kathmandu' }).format(
+    plan.date_ad,
+  );
+  const dayCounted = x.actions.filter((a) => a.deadline.kind === 'within_days');
+  if (dayCounted.length)
+    check(
+      `${label}: every "within n days" deadline is the issue date plus n days`,
+      dayCounted.filter(
+        (a) =>
+          a.deadline.due_ad ===
+          new Date(Date.parse(`${issuedDay}T00:00:00Z`) + a.deadline.days * 86_400_000)
+            .toISOString()
+            .slice(0, 10),
+      ).length,
+      dayCounted.length,
+    );
+  if (printed.action_plans?.[plan.slug])
+    check(
+      `${label}: actions as the document numbers them`,
+      x.actions.length,
+      printed.action_plans[plan.slug],
+    );
 }
 if (plans.length === 0) console.log('  (no action plan published)');
 

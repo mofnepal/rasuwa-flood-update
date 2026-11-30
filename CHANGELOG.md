@@ -4,6 +4,44 @@ All notable changes to रसुवा–भोटेकोशी बाढी �
 
 ## [Unreleased]
 
+### Added — the 25-point economic reform programme of Mangsir 14, 2083
+
+- **The Action Plans section now leads with the Ministry of Finance's "आर्थिक सुधार तथा
+  पुनरुत्थानसम्बन्धी थप घोषणा" of 2083 Mangsir 14 (30 November 2026)** — the 25-point
+  economic reform programme. All 25 points are loaded in the announcement's own
+  numbering and Nepali wording, taken from the document itself, each with a short title,
+  an English rendering, the body the announcement names and the deadline it sets:
+  private investment protection and decriminalising good-faith business decisions
+  (points 1–4); interest grants, loan waivers and house reconstruction for those hit by
+  the Rasuwa–Bhotekoshi flood (5–6); the integrated online tax system by the end of
+  Chaitra (7); wilful-defaulter classification, revival loans, restructuring, bill
+  discounting and 40-year mortgages (8, 13–17); customs and SAFTA reviews (9–11); EXIM
+  code reactivation (12); land-ceiling and industrial land policy (18–19); NRN
+  investment, software exporters and remittances (20–21, 24); 1 per cent VAT only above
+  150 units of electricity from Poush 1 (22); PE/VC tax treatment (23); and the SEAZ Act
+  (25). The capital market plan of Bhadra 29 keeps its own page and is listed beneath.
+- **Deadlines worded in days are now understood.** The announcement sets most deadlines
+  as "within 15 / 30 / 45 / 60 / 90 days"; the plan model gains a day-count deadline and
+  an effective-from date ("from Poush 1"). The portal dates each day-count from the
+  announcement date — 15, 30 Dec 2026; 14, 29 Jan and 28 Feb 2027 — says so in a note
+  beneath the roadmap, and both the seed loader and `pnpm verify` refuse a date that is
+  not the issue date plus the stated days. Nine points carry no date and one is
+  "promptly"; point 3's "before the Nepal Infrastructure Summit 2026" is kept as an
+  undated note, since the announcement gives no date for it.
+- **The roadmap draws near-simultaneous deadlines as one mark.** "Within 15 days",
+  "end of Mangsir" and "from Poush 1" fall on 15–16 December; they share a mark with a
+  row for each, so the labels do not overlap, and each row still filters the list. The
+  side boxes move above and below the axis at 1,240px and the axis stands vertical at
+  860px, so a plan with many deadlines fits at every width.
+- **Stated, not inferred.** The announcement names Nepal Rastra Bank for seven points and
+  the Ministry of Finance with it for two; for the other eighteen it names no body, so
+  they show "Government (ministries concerned)", as the announcement's own preamble puts
+  it. The seven themes are the portal's grouping, and the note says so. The Word file is
+  a working copy and is not published; a download link can be added when the signed
+  release is supplied.
+- The two flood points (5 and 6) also appear under Government Initiatives as a Ministry
+  of Finance notice of Mangsir 14, pointing to the full programme.
+
 ### Fixed — the English navigation fits on one row; the home page shows the largest pledges
 
 - **The navigation bar wrapped "Contact" onto a second row** in English at wide

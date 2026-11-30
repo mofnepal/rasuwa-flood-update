@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { BS_MONTHS_EN, BS_MONTHS_NE, BS_MONTH_DAYS, bsToAd } from './bs';
-import type { Locale } from './format';
+import { toNepaliDigits, type Locale } from './format';
 
 /**
  * A government action plan — a numbered list of actions, each with the body the
@@ -13,11 +13,22 @@ import type { Locale } from './format';
 
 const deadlineSchema = z.object({
   /// `immediate` is the document's "तत्काल", `prompt` its "यथाशीघ्र", `month_end`
-  /// its "<month> मसान्तभित्र"; `none` where the action carries no date.
-  kind: z.enum(['immediate', 'prompt', 'month_end', 'none']),
+  /// its "<month> मसान्तभित्र", `within_days` its "<n> दिनभित्र" counted from the day
+  /// the plan was issued, `from_date` its "<month> <day> गतेदेखि"; `none` where the
+  /// action carries no date.
+  kind: z.enum(['immediate', 'prompt', 'month_end', 'within_days', 'from_date', 'none']),
   bs_year: z.number().int().optional(),
   /// 1–12
   bs_month: z.number().int().min(1).max(12).optional(),
+  /// `from_date` only: the day of the month.
+  bs_day: z.number().int().min(1).max(32).optional(),
+  /// `within_days` only: the number of days, and the date they run out — the issue
+  /// date plus that many days, checked when the plan is loaded.
+  days: z.number().int().positive().optional(),
+  due_ad: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   note_ne: z.string().optional(),
   note_en: z.string().optional(),
 });
@@ -59,7 +70,8 @@ export const actionPlanSchema = z.object({
     }),
   ),
   actions: z.array(actionSchema).min(1),
-  /// How the wording was taken from the document, where that needs saying.
+  /// How the bodies, dates and themes were read from the document, where that needs
+  /// saying; shown beneath the roadmap in place of the general note.
   note_ne: z.string().optional(),
   note_en: z.string().optional(),
 });
@@ -68,31 +80,48 @@ export type PlanDeadline = z.infer<typeof deadlineSchema>;
 export type PlanAction = z.infer<typeof actionSchema>;
 export type ActionPlanData = z.infer<typeof actionPlanSchema>;
 
-/** The order deadlines are laid out in: at once, then month by month, then undated. */
-export type DeadlineBucket =
-  | { kind: 'immediate' | 'prompt' | 'none'; key: string; order: number }
-  | { kind: 'month_end'; key: string; order: number; bs_year: number; bs_month: number };
+/**
+ * The order deadlines are laid out in: at once, then by the date each falls on,
+ * then undated. Deadlines worded differently keep their own bucket even when they
+ * fall on the same day — "within 15 days" and "by the end of Mangsir" stay apart.
+ */
+export interface DeadlineBucket {
+  kind: PlanDeadline['kind'];
+  key: string;
+  order: number;
+  /** True where the deadline falls on a date the roadmap can place. */
+  dated: boolean;
+}
+
+const MS_PER_DAY = 86_400_000;
+const KIND_RANK = { within_days: 0, month_end: 1, from_date: 2 } as const;
 
 export function deadlineBucket(deadline: PlanDeadline): DeadlineBucket {
   switch (deadline.kind) {
     case 'immediate':
-      return { kind: 'immediate', key: 'immediate', order: 0 };
+      return { kind: 'immediate', key: 'immediate', order: 0, dated: false };
     case 'prompt':
-      return { kind: 'prompt', key: 'prompt', order: 1 };
-    case 'month_end': {
-      const year = deadline.bs_year!;
-      const month = deadline.bs_month!;
+      return { kind: 'prompt', key: 'prompt', order: 1, dated: false };
+    case 'month_end':
+    case 'within_days':
+    case 'from_date': {
+      const day = Math.round(deadlineDate(deadline)!.getTime() / MS_PER_DAY);
+      const key =
+        deadline.kind === 'month_end'
+          ? `${deadline.bs_year}-${String(deadline.bs_month).padStart(2, '0')}`
+          : deadline.kind === 'within_days'
+            ? `d${deadline.days}`
+            : `from-${deadline.bs_year}-${deadline.bs_month}-${deadline.bs_day}`;
+      // Sorted by date; on the same day, the day-count first, then the month end.
       return {
-        kind: 'month_end',
-        key: `${year}-${String(month).padStart(2, '0')}`,
-        // 2083/06 sorts before 2083/07 and both before 2084/01.
-        order: 100 + year * 12 + month,
-        bs_year: year,
-        bs_month: month,
+        kind: deadline.kind,
+        key,
+        order: 100 + day * 10 + KIND_RANK[deadline.kind],
+        dated: true,
       };
     }
     default:
-      return { kind: 'none', key: 'none', order: 10_000 };
+      return { kind: 'none', key: 'none', order: Number.MAX_SAFE_INTEGER, dated: false };
   }
 }
 
@@ -116,14 +145,41 @@ export function deadlineLabel(deadline: PlanDeadline, locale: Locale): string {
       const name = ne ? BS_MONTHS_NE[month - 1] : BS_MONTHS_EN[month - 1];
       return ne ? `${name} मसान्त` : `End of ${name}`;
     }
+    case 'within_days':
+      return ne
+        ? `${toNepaliDigits(String(deadline.days))} दिनभित्र`
+        : `Within ${deadline.days} days`;
+    case 'from_date': {
+      const month = deadline.bs_month!;
+      const name = ne ? BS_MONTHS_NE[month - 1] : BS_MONTHS_EN[month - 1];
+      return ne
+        ? `${name} ${toNepaliDigits(String(deadline.bs_day))} देखि`
+        : `From ${name} ${deadline.bs_day}`;
+    }
     default:
       return ne ? 'मिति नतोकिएको' : 'No date set';
   }
 }
 
-/** The AD date a `month_end` deadline falls on; null for the other kinds. */
+/** The AD date a dated deadline falls on, at UTC midnight; null for the undated kinds. */
 export function deadlineDate(deadline: PlanDeadline): Date | null {
-  return deadline.kind === 'month_end' ? bsMonthEnd(deadline.bs_year!, deadline.bs_month!) : null;
+  switch (deadline.kind) {
+    case 'month_end':
+      return bsMonthEnd(deadline.bs_year!, deadline.bs_month!);
+    case 'within_days':
+      return new Date(`${deadline.due_ad}T00:00:00.000Z`);
+    case 'from_date':
+      return bsToAd({ year: deadline.bs_year!, month: deadline.bs_month!, day: deadline.bs_day! });
+    default:
+      return null;
+  }
+}
+
+/** The issue date plus `days`, as YYYY-MM-DD — what a `within_days` deadline must carry. */
+export function dueAfterDays(issuedAd: string, days: number): string {
+  return new Date(Date.parse(`${issuedAd}T00:00:00.000Z`) + days * MS_PER_DAY)
+    .toISOString()
+    .slice(0, 10);
 }
 
 export function themeName(plan: ActionPlanData, code: string, locale: Locale): string {
@@ -178,15 +234,10 @@ export function actionsByTheme(plan: ActionPlanData) {
 
 /** The nearest dated deadline still ahead of `now`, or the last one if all have passed. */
 export function nextDeadline(plan: ActionPlanData, now = new Date()) {
-  const dated = actionsByDeadline(plan).filter(
-    (
-      entry,
-    ): entry is { bucket: Extract<DeadlineBucket, { kind: 'month_end' }>; actions: PlanAction[] } =>
-      entry.bucket.kind === 'month_end',
-  );
+  const dated = actionsByDeadline(plan).filter((entry) => entry.bucket.dated);
   if (dated.length === 0) return null;
   const upcoming = dated.find(
-    (entry) => bsMonthEnd(entry.bucket.bs_year, entry.bucket.bs_month).getTime() >= now.getTime(),
+    (entry) => deadlineDate(entry.actions[0]!.deadline)!.getTime() >= now.getTime(),
   );
   return upcoming ?? dated[dated.length - 1]!;
 }

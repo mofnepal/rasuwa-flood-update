@@ -22,7 +22,7 @@ import {
 import { attachmentKindOf, putLocalFile } from '../src/lib/storage';
 import { suggestSector } from '../src/lib/sectors';
 import { parseBsLabel, bsToAd } from '../src/lib/bs';
-import { actionPlanSchema } from '../src/lib/action-plan';
+import { actionPlanSchema, dueAfterDays } from '../src/lib/action-plan';
 import { DISASTER_SLUG, SETTING_KEYS } from '../src/lib/constants';
 
 const prisma = new PrismaClient();
@@ -593,6 +593,19 @@ async function main() {
         throw new Error(`action plan ${plan.slug}: actions are not numbered 1..n`);
     });
     for (const action of parsed.data.actions) {
+      const due = action.deadline;
+      if (due.kind === 'month_end' && !(due.bs_year && due.bs_month))
+        throw new Error(`action plan ${plan.slug}: action ${action.no} names no month`);
+      if (due.kind === 'from_date' && !(due.bs_year && due.bs_month && due.bs_day))
+        throw new Error(`action plan ${plan.slug}: action ${action.no} names no date`);
+      // "Within n days" runs from the plan's own date; the date it carries must agree.
+      if (
+        due.kind === 'within_days' &&
+        (!due.days || due.due_ad !== dueAfterDays(plan.date_ad, due.days))
+      )
+        throw new Error(
+          `action plan ${plan.slug}: action ${action.no} is due ${due.due_ad}, not ${plan.date_ad} + ${due.days} days`,
+        );
       if (!parsed.data.themes.some((theme) => theme.code === action.theme))
         throw new Error(
           `action plan ${plan.slug}: action ${action.no} has unknown theme ${action.theme}`,

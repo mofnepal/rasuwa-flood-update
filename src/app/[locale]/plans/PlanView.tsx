@@ -218,7 +218,7 @@ export async function PlanView({ locale, slug }: { locale: Locale; slug?: string
         <PlanDashboard plan={plan} issuedAt={selected.date_ad.toISOString()} />
         <Note>
           {ts('source')}: {pick(locale, selected.issuer_ne, selected.issuer_en)}, {issued}.{' '}
-          {t('unstatedAgency')}
+          {pick(locale, plan.note_ne ?? '', plan.note_en ?? '') || t('unstatedAgency')}
         </Note>
       </Card>
 

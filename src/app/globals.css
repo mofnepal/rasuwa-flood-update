@@ -4006,8 +4006,55 @@ main {
 .roadmap .col.boxed .head b {
   white-space: normal;
 }
+/* Several deadlines sharing one mark: a row for each, under its own wording. */
+.roadmap.dense .axis {
+  height: 420px;
+}
+.roadmap .axis .col.cluster .head {
+  cursor: default;
+}
+.roadmap .stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+.roadmap .axis .col:not(.below) .stack {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+.roadmap .stack .row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.roadmap .axis .col .stack .nums {
+  margin: 0;
+  max-width: none;
+  flex-wrap: nowrap;
+}
+.roadmap .pill {
+  border: 1px solid var(--bd);
+  background: #fff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.roadmap .pill:hover,
+.roadmap .pill.on {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
 /* Narrower screens: the boxes above and below the axis, the axis full width. */
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .roadmap.has-lead,
   .roadmap.has-undated,
   .roadmap.has-lead.has-undated {
@@ -4021,9 +4068,10 @@ main {
     flex: 1 1 200px;
   }
 }
-/* On a phone the axis stands vertical: the line down the left, the marks in order. */
-@media (max-width: 720px) {
-  .roadmap .axis {
+/* On a phone or small tablet the axis stands vertical: the line down the left, the marks in order. */
+@media (max-width: 860px) {
+  .roadmap .axis,
+  .roadmap.dense .axis {
     height: auto;
     margin: 0 0 0 8px;
     padding-left: 30px;
@@ -4095,6 +4143,16 @@ main {
     margin: 0 0 0 22px;
     justify-content: flex-start;
     max-width: none;
+  }
+  .roadmap .axis .stack,
+  .roadmap .axis .col:not(.below) .stack {
+    flex: 1 1 100%;
+    align-items: flex-start;
+    margin: 0 0 0 22px;
+  }
+  .roadmap .axis .col .stack .nums {
+    flex: none;
+    margin: 0;
   }
 }
 .planfilters .srch {

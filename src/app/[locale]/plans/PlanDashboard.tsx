@@ -4,7 +4,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/Icon';
 import { Chip } from '@/components/ui';
-import { bsDate, formatNumber, kathmanduDay, type Locale } from '@/lib/format';
+import {
+  bsDate,
+  formatAD,
+  formatNumber,
+  kathmanduDay,
+  toNepaliDigits,
+  type Locale,
+} from '@/lib/format';
+import { adToBs, BS_MONTHS_EN, BS_MONTHS_NE } from '@/lib/bs';
 import {
   actionsByDeadline,
   agencyName,
@@ -15,6 +23,9 @@ import {
   type ActionPlanData,
   type PlanAction,
 } from '@/lib/action-plan';
+
+/** Marks closer than this share of the axis are drawn as one, a row for each deadline. */
+const CLUSTER_GAP = 6;
 
 /**
  * The roadmap and the action list of one plan, with the filters that join them:
@@ -44,24 +55,42 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
 
   // The axis runs from the day the plan was issued to its last dated deadline.
   // "Immediately" and "promptly" sit at the start; undated actions stand apart.
+  // Deadlines that fall within a few days of each other share one mark, each kept
+  // under its own wording, so their labels never sit on top of one another.
   const { timeline, undated, span } = useMemo(() => {
     const startMs = kathmanduDay(new Date(issuedAt)).getTime();
-    const dated = columns.filter((entry) => entry.bucket.kind === 'month_end');
-    const endMs = dated.length
-      ? Math.max(...dated.map((entry) => deadlineDate(entry.actions[0]!.deadline)!.getTime()))
-      : startMs + 86_400_000;
+    const dated = columns.filter((entry) => entry.bucket.dated);
+    const dateOf = (entry: (typeof dated)[number]) =>
+      deadlineDate(entry.actions[0]!.deadline)!.getTime();
+    const endMs = dated.length ? Math.max(...dated.map(dateOf)) : startMs + 86_400_000;
     const at = (ms: number) =>
       Math.min(100, Math.max(0, ((ms - startMs) / (endMs - startMs)) * 100));
-    const timeline = dated.map((entry) => ({
-      ...entry,
-      left: at(deadlineDate(entry.actions[0]!.deadline)!.getTime()),
-    }));
+    const timeline: { left: number; entries: typeof dated }[] = [];
+    for (const entry of dated) {
+      const left = at(dateOf(entry));
+      const last = timeline[timeline.length - 1];
+      if (last && left - last.left < CLUSTER_GAP) last.entries.push(entry);
+      else timeline.push({ left, entries: [entry] });
+    }
     return {
       timeline,
       undated: columns.find((entry) => entry.bucket.kind === 'none') ?? null,
       span: { startMs, endMs, at },
     };
   }, [columns, issuedAt]);
+  const dense = timeline.some((mark) => mark.entries.length > 2);
+
+  // "मंसिर २९ – पुष १" over "15 Dec – 16 Dec 2026": the days a shared mark covers.
+  const dayRange = (from: Date, to: Date) => {
+    const bs = (date: Date) => {
+      const { month, day } = adToBs(date);
+      return locale === 'ne'
+        ? `${BS_MONTHS_NE[month - 1]} ${toNepaliDigits(day)}`
+        : `${BS_MONTHS_EN[month - 1]} ${day}`;
+    };
+    if (from.getTime() === to.getTime()) return bsDate(from, null, locale, { separator: '\n' });
+    return `${bs(from)} – ${bs(to)}\n${formatAD(from).replace(/ \d{4}$/, '')} – ${formatAD(to)}`;
+  };
 
   const atOnce = columns.filter(
     (entry) => entry.bucket.kind === 'immediate' || entry.bucket.kind === 'prompt',
@@ -152,7 +181,11 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
   return (
     <>
       {/* ── roadmap: "at once" boxes, a time axis of dated deadlines, an undated box ── */}
-      <div className={`roadmap${atOnce.length ? ' has-lead' : ''}${undated ? ' has-undated' : ''}`}>
+      <div
+        className={`roadmap${atOnce.length ? ' has-lead' : ''}${undated ? ' has-undated' : ''}${
+          dense ? ' dense' : ''
+        }`}
+      >
         {atOnce.length ? (
           <div className="side lead">{atOnce.map((entry) => renderBox(entry, 'now'))}</div>
         ) : null}
@@ -169,7 +202,48 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
               <span>{t('today')}</span>
             </div>
           ) : null}
-          {timeline.map(({ bucket, actions, left }, index) => {
+          {timeline.map(({ left, entries }, index) => {
+            const side = index % 2 ? ' below' : '';
+            if (entries.length > 1) {
+              // Several deadlines within days of each other: one mark, a row for each.
+              const from = deadlineDate(entries[0]!.actions[0]!.deadline)!;
+              const to = deadlineDate(entries[entries.length - 1]!.actions[0]!.deadline)!;
+              const count = entries.reduce((sum, entry) => sum + entry.actions.length, 0);
+              const anyOn = entries.some((entry) => deadline === entry.bucket.key);
+              return (
+                <div
+                  key={entries[0]!.bucket.key}
+                  role="listitem"
+                  className={`col cluster${anyOn ? ' on' : ''}${side}`}
+                  style={{ left: `${left}%` }}
+                >
+                  <div className="head">
+                    <em>{formatNumber(count, locale)}</em>
+                    <span>{dayRange(from, to)}</span>
+                  </div>
+                  <div className="stack">
+                    {entries.map(({ bucket, actions }) => {
+                      const on = deadline === bucket.key;
+                      return (
+                        <div className="row" key={bucket.key}>
+                          <button
+                            type="button"
+                            className={`pill${on ? ' on' : ''}`}
+                            aria-pressed={on}
+                            onClick={() => setDeadline(on ? '' : bucket.key)}
+                            title={t('roadmapPick')}
+                          >
+                            {deadlineLabel(actions[0]!.deadline, locale)}
+                          </button>
+                          {renderNums(actions)}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            }
+            const { bucket, actions } = entries[0]!;
             const sample = actions[0]!.deadline;
             const date = deadlineDate(sample);
             const on = deadline === bucket.key;
@@ -177,7 +251,7 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
               <div
                 key={bucket.key}
                 role="listitem"
-                className={`col${on ? ' on' : ''}${index % 2 ? ' below' : ''}`}
+                className={`col${on ? ' on' : ''}${side}`}
                 style={{ left: `${left}%` }}
               >
                 <button

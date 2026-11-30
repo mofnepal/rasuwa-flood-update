@@ -227,6 +227,31 @@ test('the action plan shows every action, and its roadmap filters the list', asy
   await expect(actions.nth(6).locator('.detail')).toContainText('Responsible');
 });
 
+test('the reform programme dates its day-count deadlines, and the earlier plan stays reachable', async ({
+  page,
+}) => {
+  await open(page, 'en/plans/');
+  // The latest plan leads the page: the 25-point programme of Mangsir 14, 2083.
+  await expect(page.locator('body')).toContainText('25-point Economic Reform Programme');
+  await expect(page.locator('.plan-actions > li')).toHaveCount(25);
+  // Three deadlines within a day of each other share one mark, a row for each.
+  const cluster = page.locator('.roadmap .col.cluster');
+  await expect(cluster).toHaveCount(1);
+  await expect(cluster.locator('.pill')).toHaveText([
+    'Within 15 days',
+    'End of Mangsir',
+    'From Poush 1',
+  ]);
+  // "Within 30 days" runs from the announcement: 30 November + 30 days.
+  await page.locator('.planfilters select').nth(2).selectOption({ label: 'Within 30 days' });
+  await expect(page.locator('.plan-actions > li')).toHaveCount(6);
+  await expect(page.locator('.plan-actions > li').first()).toContainText('30 Dec 2026');
+  // The capital market plan keeps its own page.
+  await open(page, 'en/plans/capital-market-action-plan-2083/');
+  await expect(page.locator('.plan-actions > li')).toHaveCount(21);
+  await expect(page.locator('.roadmap .col.cluster')).toHaveCount(0);
+});
+
 test('an action of the plan can be deep-linked', async ({ page }) => {
   await open(page, 'ne/plans/?a=21');
   await expect(page.locator('#action-21.open .detail')).toBeVisible();

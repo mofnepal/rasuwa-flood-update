@@ -423,7 +423,7 @@
     "kpiLast": "Last deadline",
     "why": "Why this plan",
     "roadmap": "Roadmap — what is due when",
-    "roadmapSub": "A time axis from the day the plan was issued to its last deadline. Each mark is a deadline the plan sets, with the number of actions due by it and their numbers beneath; select a mark to read only those actions.",
+    "roadmapSub": "A time axis from the day the plan was issued to its last deadline. Each mark is a deadline the plan sets, with the number of actions due by it and their numbers beneath; select a mark to read only those actions. Deadlines falling within days of each other share one mark, each under its own wording.",
     "byTheme": "By theme",
     "byAgency": "By responsible body",
     "byAgencyNote": "An action shared by two bodies counts once for each.",

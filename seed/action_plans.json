@@ -1,5 +1,5 @@
 {
-  "note": "Government action plans, each transcribed from the ministry's published document. Every action keeps the body and deadline the document names; where the document names no body, the issuing ministry is shown. Deadlines that read 'by the end of <BS month>' carry that month; 'तत्काल' is immediate, 'यथाशीघ्र' is prompt, and an action with no date is 'none'.",
+  "note": "Government action plans, each transcribed from the ministry's published document. Every action keeps the body and deadline the document names; where the document names no body, the issuing ministry is shown. Deadlines that read 'by the end of <BS month>' carry that month; 'तत्काल' is immediate, 'यथाशीघ्र' is prompt, and an action with no date is 'none'. Deadlines that read 'within <n> days' carry the day count and the date it runs out, counted from the plan's own date; 'from <month> <day>' carries that date.",
   "plans": [
     {
       "slug": "capital-market-action-plan-2083",
@@ -467,6 +467,478 @@
           "detail_en": "Nepal Rastra Bank will promptly require the boards of banks and financial institutions to set an investment policy for secondary-market securities investments with a minimum holding period of 45 days, so as to reduce speculative risk.",
           "deadline": {
             "kind": "prompt"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "economic-reform-programme-2083",
+      "kind": "action_plan",
+      "issuer_ne": "नेपाल सरकार, अर्थ मन्त्रालय",
+      "issuer_en": "Government of Nepal, Ministry of Finance",
+      "date_bs": "२०८३ मंसिर १४",
+      "date_ad": "2026-11-30",
+      "title_ne": "आर्थिक सुधार तथा पुनरुत्थानसम्बन्धी थप घोषणा — २५ बुँदे आर्थिक सुधार कार्यक्रम",
+      "title_en": "Further Announcement on Economic Reform and Revival — 25-point Economic Reform Programme",
+      "short_ne": "आर्थिक सुधार कार्यक्रम",
+      "short_en": "Economic reform programme",
+      "summary_ne": "अर्थ मन्त्रालयले २०८३ मंसिर १४ मा घोषणा गरेको २५ बुँदे आर्थिक सुधार कार्यक्रम — निजी लगानीको सुरक्षा र कानूनी सुधार, रसुवा–भोटेकोशी बाढीबाट क्षति पुगेका व्यवसाय र घरको पुनर्निर्माण, एकीकृत कर प्रणाली, भन्सार दर पुनरावलोकन, व्यवसाय पुनरुत्थान तथा आवास कर्जा, जग्गा नीति, गैरआवासीय नेपालीको लगानी र विशेष आर्थिक प्रशासनिक क्षेत्र।",
+      "summary_en": "The Ministry of Finance's 25-point economic reform programme, announced on Mangsir 14, 2083 — securing private investment and reforming the law, relief for businesses and the rebuilding of homes hit by the Rasuwa–Bhotekoshi flood, an integrated tax system, a review of customs rates, business revival and housing loans, land policy, investment by Non-Resident Nepalis and the Special Economic Administrative Zone.",
+      "context_ne": "निजी क्षेत्रसँगको संवादबाट प्राप्त सुझावलाई समेत समेटेर लगानी, उत्पादन र रोजगारी विस्तारमा अवरोध पुर्‍याउँदै आएका संरचनागत समस्याको सम्बोधन गर्न हाललाई देहाय बमोजिमको २५ बुँदे आर्थिक सुधार कार्यक्रम घोषणा गरिएको छ। अर्थ लगायत सम्बन्धित मन्त्रालयहरू र नेपाल राष्ट्र बैंकसँगको समन्वयमा हुने कार्यान्वयनबाट नीतिगत विश्वसनीयता, लगानीको सुरक्षा र स्वस्थ प्रतिस्पर्धाको वातावरण सुनिश्चित हुँदै जाने विश्वास लिएका छौं। यस घोषणामा समेटिएका सुधारका कार्यक्रमहरूको समयबद्ध र प्रभावकारी कार्यान्वयन सुनिश्चित गर्न अर्थ मन्त्रालयका सहसचिवको नेतृत्वमा तीन सदस्यीय कार्यान्वयन तथा समन्वय टोली तोकिएको छ।",
+      "context_en": "Taking in the suggestions received in dialogue with the private sector, and to address the structural problems that have been holding back the expansion of investment, production and employment, the following 25-point economic reform programme has been announced for now. We trust that its implementation, in coordination with the Ministry of Finance and the other ministries concerned and with Nepal Rastra Bank, will steadily secure policy credibility, the safety of investment and an environment of healthy competition. To ensure the timely and effective implementation of the reforms in this announcement, a three-member implementation and coordination team led by a Joint Secretary of the Ministry of Finance has been designated.",
+      "note_ne": "दिनमा तोकिएका समयसीमा (जस्तै \"३० दिनभित्र\") को मिति पोर्टलले घोषणा मिति २०८३ मंसिर १४ बाट गनेर निकालेको हो। घोषणाले निकाय नतोकेका बुँदामा \"नेपाल सरकार (सम्बन्धित मन्त्रालय)\" देखाइएको छ, र विषयगत वर्गीकरण पोर्टलको हो।",
+      "note_en": "Deadlines given in days (such as \"within 30 days\") are dated by the portal, counting from the announcement date of Mangsir 14, 2083. Where the announcement names no body, \"Government (ministries concerned)\" is shown, and the grouping by theme is the portal's own.",
+      "original_file": null,
+      "themes": [
+        {
+          "code": "investment",
+          "name_ne": "लगानी सुरक्षा तथा कानूनी सुधार",
+          "name_en": "Investment protection and legal reform"
+        },
+        {
+          "code": "flood",
+          "name_ne": "बाढी राहत तथा पुनर्निर्माण",
+          "name_en": "Flood relief and reconstruction"
+        },
+        {
+          "code": "tax",
+          "name_ne": "कर प्रणाली",
+          "name_en": "Tax"
+        },
+        {
+          "code": "trade",
+          "name_ne": "भन्सार तथा स्वदेशी उत्पादन",
+          "name_en": "Customs and domestic production"
+        },
+        {
+          "code": "credit",
+          "name_ne": "बैंकिङ, कर्जा तथा वित्तीय पहुँच",
+          "name_en": "Banking, credit and access to finance"
+        },
+        {
+          "code": "land",
+          "name_ne": "जग्गा, औद्योगिक क्षेत्र तथा विशेष आर्थिक प्रशासनिक क्षेत्र",
+          "name_en": "Land, industrial areas and the special economic zone"
+        },
+        {
+          "code": "external",
+          "name_ne": "गैरआवासीय नेपाली, सूचना प्रविधि निर्यात तथा रेमिट्यान्स",
+          "name_en": "Non-Resident Nepalis, IT exports and remittances"
+        }
+      ],
+      "agencies": [
+        {
+          "code": "gon",
+          "name_ne": "नेपाल सरकार — अर्थ लगायत सम्बन्धित मन्त्रालय",
+          "name_en": "Government of Nepal — Finance and the other ministries concerned",
+          "short_ne": "नेपाल सरकार (सम्बन्धित मन्त्रालय)",
+          "short_en": "Government (ministries concerned)"
+        },
+        {
+          "code": "nrb",
+          "name_ne": "नेपाल राष्ट्र बैंक",
+          "name_en": "Nepal Rastra Bank",
+          "short_ne": "राष्ट्र बैंक",
+          "short_en": "NRB"
+        },
+        {
+          "code": "mof",
+          "name_ne": "नेपाल सरकार, अर्थ मन्त्रालय",
+          "name_en": "Government of Nepal, Ministry of Finance",
+          "short_ne": "अर्थ मन्त्रालय",
+          "short_en": "Ministry of Finance"
+        }
+      ],
+      "actions": [
+        {
+          "no": 1,
+          "theme": "investment",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "निजी लगानी संरक्षण तथा प्रवर्धन रणनीति कार्यान्वयन; सम्पत्ति र लगानीको सुरक्षा",
+          "title_en": "Implement the Private Investment Protection and Promotion Strategy",
+          "detail_ne": "नागरिक तथा व्यवसायको निजी सम्पत्ति र लगानीको सुरक्षा सुनिश्चित गर्न सरकारले ल्याएको \"निजी लगानी संरक्षण तथा प्रवर्धन रणनीति\" कार्यान्वयन गरी वैधानिक रूपमा आर्जित सम्पत्ति र लगानी सुरक्षित छ भन्ने विश्वसनीय प्रत्याभूति प्रदान गरिनेछ। यस विषयमा राजनीतिक दलबीच राष्ट्रिय सहमतिको लागि अग्रसरता लिइनेछ।",
+          "detail_en": "To secure the private property and investment of citizens and businesses, the Government's \"Private Investment Protection and Promotion Strategy\" will be implemented, giving a credible assurance that lawfully earned property and investment are safe. The Government will take the initiative for a national consensus among political parties on this.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 2,
+          "theme": "investment",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "आर्थिक कसूरमा आर्थिक दायित्वमार्फत कारवाही; असल नियतका व्यावसायिक निर्णय दण्डनीय अपराध बाहिर",
+          "title_en": "Financial penalties for economic offences; good-faith business decisions outside criminal law",
+          "detail_ne": "व्यावसायिक कारोबारसँग सम्बन्धित विवाद तथा आर्थिक प्रकृतिका कसुरलाई अनावश्यक रूपमा लामो, जटिल र दण्डप्रधान प्रक्रियामा लैजाँदा उद्यमशीलता र लगानीमा पर्ने प्रतिकूल प्रभावलाई दृष्टिगत गरी आर्थिक कसूरको प्रकृति, गम्भीरता र नियतका आधारमा बिगो असुली, आर्थिक जरिवाना, क्षतिपूर्ति तथा वित्तीय दायित्वमार्फत कारवाही गर्ने कानुनी व्यवस्था यथाशीघ्र अघि बढाइनेछ। जालसाजी, ठगी, सम्पत्ति शुद्धीकरण, भ्रष्टाचार वा गम्भीर आपराधिक नियत भएका कसूरलाई संरक्षण नहुने गरी उद्यमशीलता प्रवर्द्धनका लागि असल नियतमा गरिएको व्यावसायिक निर्णय वा व्यावसायिक असफलता जस्ता विषयलाई दण्डनीय अपराध बाहिर परिभाषित गर्ने गरी कम्पनी ऐन, २०६३, प्रतिलिपि अधिकार ऐन, २०५९, नेपाल गुणस्तर (प्रमाण-चिन्ह) ऐन, २०३७, आयकर ऐन, २०५८, अन्तःशुल्क ऐन, २०५८, मूल्य अभिवृद्धि कर ऐन, २०५२, उपभोक्ता संरक्षण ऐन, २०७५, स्टाण्डर्ड नाप र तौल ऐन, २०२५, मुलुकी अपराध संहिता, २०७४ लगायतका कानूनमा संशोधन प्रक्रिया शीघ्र थालनी गरिनेछ।",
+          "detail_en": "Taking business disputes and offences of an economic nature through needlessly long, complex and punishment-centred processes hurts entrepreneurship and investment. Legal provisions will therefore be advanced promptly to deal with economic offences, according to their nature, gravity and intent, through recovery of the amount at issue, fines, compensation and financial liability. Without protecting fraud, cheating, money laundering, corruption or offences of serious criminal intent, and to promote entrepreneurship, the process of amending laws will begin soon so that business decisions made in good faith and business failure are defined outside punishable crime — among them the Companies Act, 2063; the Copyright Act, 2059; the Nepal Standards (Certification Mark) Act, 2037; the Income Tax Act, 2058; the Excise Act, 2058; the Value Added Tax Act, 2052; the Consumer Protection Act, 2075; the Standard Weights and Measures Act, 2025; and the National Penal Code, 2074.",
+          "deadline": {
+            "kind": "prompt"
+          }
+        },
+        {
+          "no": 3,
+          "theme": "investment",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "मर्जर, एक्विजिसन र स्वामित्व परिवर्तनमा वास्तविक आयमा मात्र कर; लगानीसम्बन्धी कानून संशोधन",
+          "title_en": "Tax only real income in mergers and acquisitions; amend investment laws",
+          "detail_ne": "आयकर ऐनको मर्जर, एक्विजिसन, स्वामित्व परिवर्तनसँग सम्बन्धित व्यवस्थामा समयानुकूल सुधार गरी वास्तविक आयआर्जनमा मात्रै कर लाग्ने व्यवस्था गराई लगानी प्रोत्साहन गरिनेछ। विदेशी लगानी र औद्योगिक व्यवसायसँग सम्बन्धित दर्जनौं कानून नेपाल पूर्वाधार सम्मेलन २०२६ अगावै संशोधन गरी लगानीकर्ताहरूको मनोबल बढाइनेछ।",
+          "detail_en": "The Income Tax Act's provisions on mergers, acquisitions and change of ownership will be reformed in keeping with the times so that tax applies only to income actually earned, encouraging investment. Dozens of laws relating to foreign investment and industrial enterprise will be amended before the Nepal Infrastructure Summit 2026, raising investors' confidence.",
+          "deadline": {
+            "kind": "none",
+            "note_ne": "विदेशी लगानी र औद्योगिक व्यवसायसम्बन्धी कानून नेपाल पूर्वाधार सम्मेलन २०२६ अगावै संशोधन गर्ने भनिएको छ; घोषणामा मिति तोकिएको छैन।",
+            "note_en": "The laws on foreign investment and industrial enterprise are to be amended before the Nepal Infrastructure Summit 2026; the announcement gives no date."
+          }
+        },
+        {
+          "no": 4,
+          "theme": "investment",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "वाणिज्य इजलासको अधिकारक्षेत्र विस्तार र छरितो न्याय",
+          "title_en": "Wider commercial bench jurisdiction and faster justice",
+          "detail_ne": "वाणिज्य इजलासको अधिकारक्षेत्र विस्तार, समयबद्ध सुनुवाइ, मध्यस्थता तथा वैकल्पिक विवाद समाधानको प्रभावकारी प्रयोग गरी छरितो न्याय र फैसला कार्यान्वयन प्रणालीमा सुधार गरिनेछ।",
+          "detail_en": "By widening the jurisdiction of the commercial bench, holding time-bound hearings and making effective use of arbitration and alternative dispute resolution, swift justice and the system for enforcing judgments will be improved.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 5,
+          "theme": "flood",
+          "agencies": [
+            "nrb",
+            "mof"
+          ],
+          "title_ne": "बाढीपीडित उद्यमी व्यवसायीलाई १२ महिनाको ब्याज अनुदान; कर्जा तथा ब्याज मिनाहा कार्यविधि",
+          "title_en": "12 months' interest grant for flood-hit businesses; loan and interest waiver procedure",
+          "detail_ne": "रसुवा-भोटेकोशी बाढीबाट क्षति पुगेका उद्यमी व्यवसायीलाई १२ महिना (२०८३ भदौदेखि २०८४ साउन मसान्तसम्म) को ब्याजको निश्चित प्रतिशत अनुदान प्रदान गर्ने कार्यविधि १५ दिनभित्र जारी गरिनेछ। यसको आवश्यक समन्वय नेपाल राष्ट्र बैंकले गर्नेछ। साथै, बाढीबाट ऋणीको मृत्यु भएको वा परियोजना-व्यवसाय पूर्ण रूपमा क्षति भई पुनरुत्थान हुन सम्भव नभएकाको हकमा कर्जा तथा ब्याजको निश्चित अंश मिनाहाको लागि आवश्यक पर्ने रकम तथा प्रक्रियाका लागि ९० दिनभित्र कार्यविधि जारी गर्न अर्थ मन्त्रालय र नेपाल राष्ट्र बैंकले सहकार्य गर्नेछन्।",
+          "detail_en": "A procedure to give entrepreneurs and businesses damaged by the Rasuwa–Bhotekoshi flood a grant of a fixed percentage of 12 months' interest (Bhadra 2083 to the end of Shrawan 2084) will be issued within 15 days; Nepal Rastra Bank will do the necessary coordination. In addition, where a borrower died in the flood, or a project or business was wholly destroyed and cannot be revived, the Ministry of Finance and Nepal Rastra Bank will work together to issue, within 90 days, a procedure on the amount and process needed to waive a fixed portion of the loan and interest.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 15,
+            "due_ad": "2026-12-15",
+            "note_ne": "ब्याज अनुदान कार्यविधि १५ दिनभित्र; कर्जा तथा ब्याज मिनाहाको कार्यविधि ९० दिनभित्र",
+            "note_en": "Interest grant procedure within 15 days; loan and interest waiver procedure within 90 days"
+          }
+        },
+        {
+          "no": 6,
+          "theme": "flood",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "पूर्ण क्षति भएका घर पुनर्निर्माणमा रु. ८ लाखसम्म अनुदान; सडक र पुलका बोलपत्र",
+          "title_en": "Up to NPR 800,000 to rebuild fully damaged houses; tenders for roads and bridges",
+          "detail_ne": "यही मंसिर १० गते बसेको विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन कार्यकारी समितिको ३८औं बैठकका निर्णयहरूको कार्यान्वयन गर्दै पूर्ण क्षति भएका घरहरूको पुनर्निर्माणका लागि रु. ८ लाख सम्मको अनुदान दिने व्यवस्था तत्कालै मिलाइनेछ। बाढीबाट क्षति भएका निजी आवास निर्माणका लागि जग्गाको पहिचान तथा यकिन एवं घरको डिजाइन स्वीकृत गर्दै स्वदेशी तथा विदेशी सहयोगीहरूको सहायता समेतमा मंसिर महिनाभित्र स्रोत व्यवस्थापन गरी निर्माण कार्य सुरु गरिनेछ। पुनर्निर्माणका लागि आवश्यक सबै सडक, झोलुङ्गे पुल तथा पक्की पुल निर्माणका लागि मंसिर मसान्तभित्र बोलपत्र आह्वान गरिनेछ।",
+          "detail_en": "Implementing the decisions of the 38th meeting of the Disaster Risk Reduction and Management Executive Committee held on Mangsir 10, a grant of up to NPR 800,000 for rebuilding fully damaged houses will be arranged at once. For private housing damaged by the flood, land will be identified and confirmed and house designs approved, and, with the help of domestic and foreign partners, resources will be arranged within the month of Mangsir and construction started. Tenders for all the roads, suspension bridges and permanent bridges needed for reconstruction will be called by the end of Mangsir.",
+          "deadline": {
+            "kind": "month_end",
+            "bs_year": 2083,
+            "bs_month": 8,
+            "note_ne": "अनुदानको व्यवस्था तत्कालै; स्रोत व्यवस्थापन र निर्माण सुरु मंसिर महिनाभित्र; बोलपत्र आह्वान मंसिर मसान्तभित्र",
+            "note_en": "Grant arranged at once; resources and the start of construction within Mangsir; tenders by the end of Mangsir"
+          }
+        },
+        {
+          "no": 7,
+          "theme": "tax",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "संघ, प्रदेश र स्थानीय तहको एकीकृत अनलाइन कर प्रणाली",
+          "title_en": "One integrated online tax system for all three tiers of government",
+          "detail_ne": "करदातामाथि अनावश्यक प्रशासनिक झन्झट तथा अतिरिक्त अनुपालन लागत नपर्ने गरी संघ, प्रदेश र स्थानीय तहबाट हुने कर दर्ता, कर विवरण दाखिला, कर निर्धारण तथा भुक्तानी लगायतका प्रक्रियालाई एकीकृत अनलाइन कर प्रणालीमा आबद्ध गरिनेछ। २०८३ चैत्र मसान्तभित्र करदाताले एउटै डिजिटल प्रणालीबाट आफ्नो कर दायित्व हेर्न, विवरण पेस गर्न, कर भुक्तानी गर्न तथा करसम्बन्धी आवश्यक सेवा प्राप्त गर्न सक्ने व्यवस्था मिलाइनेछ।",
+          "detail_en": "So that taxpayers bear no needless administrative burden or extra compliance cost, tax registration, filing of returns, assessment, payment and related processes of the federal, provincial and local levels will be brought into one integrated online tax system. By the end of Chaitra 2083, taxpayers will be able to see their tax liability, file returns, pay tax and obtain the tax services they need from a single digital system.",
+          "deadline": {
+            "kind": "month_end",
+            "bs_year": 2083,
+            "bs_month": 12
+          }
+        },
+        {
+          "no": 8,
+          "theme": "credit",
+          "agencies": [
+            "nrb"
+          ],
+          "title_ne": "जानाजान र गैर-जानाजान कर्जा नतिर्ने ऋणीको पृथक वर्गीकरण",
+          "title_en": "Separate classification of wilful and non-wilful defaulters",
+          "detail_ne": "बैंक तथा वित्तीय संस्थाहरूको निष्क्रिय कर्जामा भइरहेको वृद्धि तथा कालोसूचीमा समावेश हुने ऋणीहरूको संख्यालाई दृष्टिगत गरी कर्जा भुक्तानी गर्न सक्ने क्षमता हुँदाहुँदै जानाजान कर्जा भुक्तानी नगर्ने (Willful defaulter) र पर्याप्त प्रयास तथा मनसाय हुँदाहुँदै पनि भुक्तानी गर्न नसकेका ऋणी (Non-willful defaulter) छुट्‍याई पृथक श्रेणीमा वर्गीकरण गर्ने गरी ४५ दिनभित्र नेपाल राष्ट्र बैंकले आवश्यक कार्यविधि कार्यान्वयनमा ल्याउनेछ।",
+          "detail_en": "In view of the rise in non-performing loans at banks and financial institutions and in the number of borrowers on the blacklist, Nepal Rastra Bank will bring into force within 45 days the procedure needed to separate, and classify in distinct categories, borrowers who wilfully do not repay despite being able to (wilful defaulters) and borrowers who could not repay despite adequate effort and intent (non-wilful defaulters).",
+          "deadline": {
+            "kind": "within_days",
+            "days": 45,
+            "due_ad": "2027-01-14"
+          }
+        },
+        {
+          "no": 9,
+          "theme": "trade",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "कच्चा पदार्थ तथा मध्यवर्ती वस्तुको भन्सार र अन्तःशुल्क पुनरावलोकन; उद्योग दर्ता प्रक्रिया सुधार",
+          "title_en": "Review duties on raw materials and intermediate goods; faster industry registration",
+          "detail_ne": "उद्योगमा प्रयोग हुने कच्चा पदार्थ तथा मध्यवर्ती वस्तु (Intermediate Goods) मा लाग्ने भन्सार तथा अन्त:शुल्कको वस्तुगत समीक्षा गरी तीस दिनभित्र दर पुनरावलोकन एवं प्रक्रियागत सुधार गरिनेछ। मुलुकभित्र उत्पादन क्षमता र सम्भाव्यताको विस्तृत विश्लेषण गरी स्वदेशी उत्पादन विस्तार गर्न आवश्यकता अनुसार निश्चित अवधिका लागि उपयुक्त संरक्षण प्रदान गरिनेछ। उद्योग दर्ता, अनुमति र स्वीकृति प्रक्रियालाई छरितो र समयबद्ध बनाउने कार्य ९० दिनभित्र कार्यान्वयनमा ल्याइनेछ।",
+          "detail_en": "Customs duty and excise on raw materials and intermediate goods used in industry will be reviewed item by item, with rates reviewed and procedures reformed within thirty days. After detailed analysis of domestic production capacity and feasibility, suitable protection will be given for a fixed period, as needed, to expand domestic production. Work to make industry registration, permits and approvals swift and time-bound will be brought into effect within 90 days.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 30,
+            "due_ad": "2026-12-30",
+            "note_ne": "दर पुनरावलोकन एवं प्रक्रियागत सुधार तीस दिनभित्र; उद्योग दर्ता, अनुमति र स्वीकृति प्रक्रिया ९० दिनभित्र",
+            "note_en": "Rate review and procedural reform within thirty days; industry registration, permits and approvals within 90 days"
+          }
+        },
+        {
+          "no": 10,
+          "theme": "trade",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "अन्तिम प्रयोग र नेपालमा हुने मूल्य अभिवृद्धिका आधारमा भन्सार दर",
+          "title_en": "Customs rates by end use and value added in Nepal",
+          "detail_ne": "पैठारी हुने वस्तुको अन्तिम प्रयोग र नेपालमा हुने मूल्य अभिवृद्धिका आधारमा भन्सार दर पुनरावलोकन गरी स्वदेशी उत्पादनमा कच्चा पदार्थ वा मध्यवर्ती वस्तुका रूपमा प्रयोग हुने पैठारीमा सहुलियतपूर्ण दर तथा पुनःबिक्रीका लागि हुने पैठारीमा प्रचलित दर लागू गरिनेछ। वास्तविक प्रयोगकर्ताको शर्त (Actual User Condition), अन्तिम प्रयोग प्रमाणीकरण र गुणस्तर मापदण्डको प्रभावकारी अनुगमन गरी यस्तो सुविधा दुरुपयोग हुन नदिने व्यवस्था गरिनेछ।",
+          "detail_en": "Customs rates will be reviewed on the basis of the end use of imported goods and the value added in Nepal: concessional rates will apply to imports used as raw materials or intermediate goods in domestic production, and prevailing rates to imports for resale. The actual user condition, end-use certification and quality standards will be monitored effectively so that the facility is not misused.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 11,
+          "theme": "trade",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "साफ्टा अन्तर्गतको संवेदनशील सूची पुनरावलोकन",
+          "title_en": "Review of the SAFTA Sensitive List",
+          "detail_ne": "नेपालमा पर्याप्त उत्पादन क्षमता भएका तथा साफ्टा (SAFTA) अन्तर्गतको सहुलियतपूर्ण पैठारीका कारण स्वदेशी उत्पादनमा प्रतिस्पर्धात्मक दबाब परिरहेका तयारी वस्तुको वस्तुगत अध्ययन गरी सम्झौताअन्तर्गत उपलब्ध कानूनी तथा नीतिगत सीमाभित्र रही संवेदनशील सूची (Sensitive List) को पुनरावलोकन गरिनेछ।",
+          "detail_en": "Finished goods for which Nepal has adequate production capacity, and where concessional imports under SAFTA are putting competitive pressure on domestic production, will be studied item by item, and the Sensitive List reviewed within the legal and policy limits available under the agreement.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 12,
+          "theme": "tax",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "कर विवाद फर्छ्यौट गर्ने करदाताको आयात-निर्यात दर्ता र एक्जिम कोड स्वतः पुनः सक्रिय",
+          "title_en": "Automatic reactivation of EXIM codes for taxpayers who settle disputes",
+          "detail_ne": "विद्यमान आर्थिक ऐनबाट प्रदान गरिएका सुविधाको उपयोग गरी कर विवाद फर्छ्यौट गर्ने करदातालाई व्यावसायिक निरन्तरता कायम राख्न सहजीकरण गरिनेछ। कानून बमोजिमको दायित्व पूरा गरिसकेपछि आवश्यक आयात-निर्यात दर्ता तथा एक्जिम कोड (EXIM Code) स्वतः पुनः सक्रिय वा नवीकरण हुने लगायतका व्यवस्था ३० दिनभित्र मिलाइनेछ।",
+          "detail_en": "Taxpayers who settle tax disputes using the facilities given by the current Finance Act will be helped to keep their business going. Arrangements, including automatic reactivation or renewal of the necessary import–export registration and EXIM code once the obligations under the law have been met, will be made within 30 days.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 30,
+            "due_ad": "2026-12-30"
+          }
+        },
+        {
+          "no": 13,
+          "theme": "credit",
+          "agencies": [
+            "nrb"
+          ],
+          "title_ne": "लघु, घरेलु, साना तथा मझौला उद्यमलाई व्यवसाय पुनरुत्थान कर्जा",
+          "title_en": "Business revival loans for micro, cottage, small and medium enterprises",
+          "detail_ne": "लघु, घरेलु, साना तथा मझौला उद्यम (MSMEs) को पुनरुत्थान गर्न व्यावसायिक योजना, कर्जा अनुशासन, भावी नगद प्रवाह तथा ऋणीको कर्जा भुक्तानी क्षमताको विश्लेषण गरी एक पटकका लागि व्यावसायिक योजनाको अनुमानित लागतको निश्चित प्रतिशतसम्म कर्जाको आधार दरमा एक प्रतिशत विन्दुभन्दा बढी नहुने गरी व्यवसाय पुनरुत्थान कर्जा प्रदान गर्ने व्यवस्था ३० दिनभित्र नेपाल राष्ट्र बैंकले मिलाउनेछ।",
+          "detail_en": "To revive micro, cottage, small and medium enterprises (MSMEs), Nepal Rastra Bank will arrange within 30 days a one-time business revival loan, after analysis of the business plan, credit discipline, future cash flow and the borrower's repayment capacity, of up to a fixed percentage of the business plan's estimated cost, at no more than one percentage point above the base rate.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 30,
+            "due_ad": "2026-12-30"
+          }
+        },
+        {
+          "no": 14,
+          "theme": "credit",
+          "agencies": [
+            "nrb"
+          ],
+          "title_ne": "कर्जा पुनःसंरचना, पुनर्तालिकीकरण र थप चालु पुँजी कर्जा",
+          "title_en": "Loan restructuring, rescheduling and additional working capital",
+          "detail_ne": "आर्थिक शिथिलताका कारण व्यवसाय सञ्चालन र नगद प्रवाहमा दबाब परेका उद्योगलाई बन्द वा थप संकुचित हुन नदिई पुनः पूर्ण क्षमतामा सञ्चालन गर्न व्यवसायको वास्तविक अवस्था, वित्तीय अनुशासन, पहिले लिएको कर्जाको उपयोग अवस्था, भावी नगद प्रवाह, ऋण भुक्तानी क्षमता तथा पुनरुत्थान सम्भाव्यता विश्लेषणका आधारमा विद्यमान कर्जाको पुनःसंरचना तथा पुनर्तालिकीकरण गर्न सक्‍ने र स्वीकृत चालु पुँजी कर्जा सीमाको निश्चित प्रतिशतसम्म थप चालु पुँजी कर्जा कच्चा पदार्थ खरिद तथा मौज्दात व्यवस्थापन जस्ता प्रत्यक्ष उत्पादनमूलक प्रयोजनमा मात्र उपयोग गर्न पाउने व्यवस्था ३० दिनभित्र नेपाल राष्ट्र बैंकले मिलाउनेछ।",
+          "detail_en": "So that industries whose operations and cash flow are under pressure from the economic slowdown do not close or shrink further but return to full capacity, Nepal Rastra Bank will arrange within 30 days that, on the basis of the business's real condition, financial discipline, use of earlier loans, future cash flow, repayment capacity and revival feasibility, existing loans may be restructured and rescheduled, and additional working capital of up to a fixed percentage of the approved working capital limit may be used solely for directly productive purposes such as buying raw materials and managing inventory.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 30,
+            "due_ad": "2026-12-30"
+          }
+        },
+        {
+          "no": 15,
+          "theme": "credit",
+          "agencies": [
+            "nrb"
+          ],
+          "title_ne": "ठूला ऋणीको आय संकलन गर्ने चल्ती खाता कर्जा प्रवाह गर्ने संस्थामा मात्र",
+          "title_en": "Large borrowers' collection accounts only at the lending institution",
+          "detail_ne": "बैंक तथा वित्तीय संस्थाबाट निश्चित सीमा (रु. १० करोड) भन्दा बढी रकमका कर्जा उपभोग गर्ने ठूला ऋणीको हकमा कर्जा प्रवाह गर्ने संस्थामा मात्र आय संकलन गर्ने प्रयोजनका लागि चल्ती खाता खोल्ने व्यवस्था नेपाल राष्ट्र बैंकले ३० दिनभित्र मिलाउनेछ।",
+          "detail_en": "For large borrowers using loans above a set limit (NPR 100 million) from banks and financial institutions, Nepal Rastra Bank will arrange within 30 days that current accounts for the purpose of collecting income are opened only at the institution that extends the loan.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 30,
+            "due_ad": "2026-12-30"
+          }
+        },
+        {
+          "no": 16,
+          "theme": "credit",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "बिक्री बिलको फ्याक्टरिङ तथा एकीकृत अनलाइन बिल डिस्काउन्टिङ प्लेटफर्म",
+          "title_en": "Invoice factoring and an integrated online bill discounting platform",
+          "detail_ne": "वस्तु तथा सेवा बिक्री गरेपछि भुक्तानी प्राप्त गर्न लामो समय कुर्नुपर्ने अवस्थाका कारण विशेषगरी उत्पादक, आपूर्तिकर्ता तथा साना-मझौला व्यवसायको ठूलो प्राप्य रकम (Receivables) का रूपमा रोकिने र त्यसबाट कार्यशील पुँजीको अभाव सिर्जना हुने समस्या समाधान गर्न वास्तविक तथा प्रमाणीकरणयोग्य बिक्री बिल वा बीजकलाई बैंक तथा वित्तीय संस्थामार्फत फ्याक्टरिङ वा डिस्काउन्ट गरी तत्काल नगदमा रूपान्तरण गर्न सकिने व्यवस्था गरिनेछ। साथै, यस कार्यलाई डिजिटल प्रणाली मार्फत गर्न एकीकृत अनलाइन बिल डिस्काउन्टिङ प्लेटफर्म सञ्चालनमा ल्याउने नीतिगत र नियामकीय व्यवस्था ९० दिनभित्र मिलाइनेछ।",
+          "detail_en": "Long waits for payment after goods and services are sold tie up large sums as receivables, especially for producers, suppliers and small and medium businesses, and cause a shortage of working capital. To solve this, arrangements will be made for genuine, verifiable sales bills or invoices to be factored or discounted through banks and financial institutions and turned into cash at once. The policy and regulatory arrangements to operate an integrated online bill discounting platform, so that this is done through a digital system, will be made within 90 days.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 90,
+            "due_ad": "2027-02-28"
+          }
+        },
+        {
+          "no": 17,
+          "theme": "credit",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "पहिलो घरका लागि ८० प्रतिशतसम्म वित्तीय लगानी र ४० वर्षसम्मको मोर्टगेज कर्जा",
+          "title_en": "First-home mortgages: up to 80 per cent financing, for up to 40 years",
+          "detail_ne": "पहिलोपटक घर निर्माण वा खरिद गर्ने नागरिकको आवासमा पहुँच विस्तार गर्न ऋणीको आय, उमेर र ऋण भुक्तानी क्षमताका आधारमा ८० प्रतिशतसम्म वित्तीय लगानी गर्ने तथा ४० वर्षसम्मको दीर्घकालीन मोर्टगेज (Mortgage) कर्जा उपलब्ध गराउने व्यवस्था गर्न आवश्यक नीतिगत तथा नियामकीय व्यवस्था ६० दिनभित्र मिलाइनेछ।",
+          "detail_en": "To widen access to housing for citizens building or buying a home for the first time, the policy and regulatory arrangements needed to provide financing of up to 80 per cent and long-term mortgage loans of up to 40 years, on the basis of the borrower's income, age and repayment capacity, will be made within 60 days.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 60,
+            "due_ad": "2027-01-29"
+          }
+        },
+        {
+          "no": 18,
+          "theme": "land",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "हदबन्दीका कारण सिर्जित अवरोध हटाउने नयाँ नीति",
+          "title_en": "A new policy to remove land-ceiling obstacles",
+          "detail_ne": "कृषि तथा औद्योगिक विस्तार, जलविद्युत आयोजना र व्यवस्थित आवास विकासमा हदबन्दीका कारण सिर्जित अवरोध हटाउने तथा दुरुपयोग हुने गरी जग्गा सञ्‍चय, कारोबार वा अन्य दुरुपयोग हुन नदिने स्पष्ट मापदण्ड र नियमनको व्यवस्था सहित ३० दिनभित्र नयाँ नीति कार्यान्वयनमा ल्याइनेछ।",
+          "detail_en": "A new policy will be brought into force within 30 days to remove the obstacles the land ceiling creates for agricultural and industrial expansion, hydropower projects and planned housing development, with clear standards and regulation so that land is not hoarded, traded or otherwise misused.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 30,
+            "due_ad": "2026-12-30"
+          }
+        },
+        {
+          "no": 19,
+          "theme": "land",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "औद्योगिक समूहको जग्गा विभाजन गरी सहायक कम्पनी र नयाँ उत्पादन एकाइ",
+          "title_en": "Group industrial land may be divided for subsidiaries and new production units",
+          "detail_ne": "एउटै औद्योगिक घराना वा व्यावसायिक समूहको विद्यमान औद्योगिक क्षेत्रमा उपलब्ध जग्गाको अधिकतम उत्पादनशील उपयोग गर्न, प्रचलित भू-उपयोग तथा अन्य कानूनी मापदण्डको अधीनमा रही त्यस्तो जग्गालाई आवश्यकताअनुसार विभाजन गरी सोही समूहअन्तर्गत उही प्रकृतिका सहायक कम्पनी स्थापना, उद्योग विस्तार तथा नयाँ उत्पादन एकाइ सञ्चालनका लागि उपयोग गर्न सक्ने व्यवस्था ६० दिनभित्र मिलाइनेछ।",
+          "detail_en": "To make the most productive use of the land available in the existing industrial area of a single industrial house or business group, arrangements will be made within 60 days, subject to prevailing land-use and other legal standards, for such land to be divided as needed and used to set up subsidiary companies of the same nature under the same group, to expand industry and to run new production units.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 60,
+            "due_ad": "2027-01-29"
+          }
+        },
+        {
+          "no": 20,
+          "theme": "external",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "गैरआवासीय नेपाली नागरिकता प्राप्त व्यक्तिलाई नेपाली नागरिक सरह लगानी",
+          "title_en": "Holders of Non-Resident Nepali citizenship may invest on the same footing as citizens",
+          "detail_ne": "गैरआवासीय नेपाली नागरिकता प्राप्त ब्यक्तिले नेपालमा नेपाली नागरिक सरह लगानी गर्न, व्यापार व्यवसाय सञ्चालन गर्न तथा सम्पत्ति खरिद गर्न सक्ने व्यवस्था गरिनेछ। लगानी रकम र सो लगानीबाट आर्जित प्रतिफल तथा सम्पति बिक्रीबाट प्राप्त रकम परिवर्त्य विदेशी मुद्रामा फिर्ता लैजाने व्यवस्था प्रचलित कानून बमोजिम हुनेछ ।",
+          "detail_en": "Arrangements will be made for persons holding Non-Resident Nepali citizenship to invest, run trade and business, and buy property in Nepal on the same footing as Nepali citizens. Repatriation in convertible foreign currency of the amount invested, the returns earned on it and the proceeds of selling property will be as prevailing law provides.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 21,
+          "theme": "external",
+          "agencies": [
+            "mof",
+            "nrb"
+          ],
+          "title_ne": "सफ्टवेयर निर्यात गर्ने कम्पनीको आयकर दर पुनरावलोकन र भ्याट फिर्ता; विदेशमा लगानी अनुमति",
+          "title_en": "Software exporters: income tax review and VAT refunds; permission to invest abroad",
+          "detail_ne": "नेपालमा दर्ता भई वैदेशिक मुद्रा आर्जन गर्ने सफ्टवेयर निर्माण गर्ने नेपाली कम्पनीलाई लाग्ने आयकरको दर पुनरावलोकन गरिनेछ। यस्तो कम्पनीबाट निर्यातका बखत संकलन हुने मूल्य अभिवृद्धि कर विवरण पेश गरेको एक हप्ताभित्र फिर्ता गर्ने व्यवस्था गरिनेछ। साथै उक्त कम्पनीले आफूले आर्जन गरेको विदेशी मुद्राबाट व्यवसायका लागि आवश्यक सेवा आयातका लागि वैदेशिक मुद्रा उपयोग गर्न पाउने सीमा वृद्धि गर्ने व्यवस्था मिलाइनेछ। स्वदेशमा नियमित कर दाखिला एवं रोजगारी सिर्जनाको दृष्टिबाट सफल आइटी, होटल, खाद्य, सिमेन्ट जस्ता व्यवसाय एवं उद्योगहरूलाई विदेशमा लगानी वा विस्तार गर्न अनुमति दिन अर्थ मन्त्रालय र नेपाल राष्ट्र बैंकबीच समन्वय हुनेछ।",
+          "detail_en": "The income tax rate on Nepali companies registered in Nepal that build software and earn foreign currency will be reviewed. The value added tax collected from such companies at export will be refunded within a week of the return being filed. The limit on such companies' use of the foreign currency they earn to import services needed for the business will also be raised. The Ministry of Finance and Nepal Rastra Bank will coordinate on permitting businesses and industries such as IT, hotels, food and cement, successful in terms of regular tax payment at home and of creating jobs, to invest or expand abroad.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 22,
+          "theme": "tax",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "मासिक १५० युनिटभन्दा बढी विद्युत उपभोगमा मात्र १ प्रतिशत मूल्य अभिवृद्धि कर",
+          "title_en": "1 per cent VAT only on electricity use above 150 units a month",
+          "detail_ne": "विश्वव्यापी रूपमा लम्बिँदै गएको द्वन्द्वबाट सिर्जित ऊर्जा सङ्कट र मूल्य वृद्धिबाट जीवनयापनमा परेको कठिनाइका साथै देशभित्रै विपद्‍ले सिर्जना गरेका असहजतालाई ध्यानमा राखी २०८३ पौष १ गतेदेखि मासिक १५० युनिटभन्दा बढीको विद्युत उपभोगमा मात्र १ प्रतिशत मूल्य अभिवृद्धि कर कायम गरिनेछ। यसबाट विद्युत क्षेत्रको आर्थिक कारोबारलाई थप औपचारिक बनाउने विश्वास लिइएको छ।",
+          "detail_en": "Mindful of the hardship in the cost of living caused by the energy crisis and price rises arising from prolonged conflict around the world, and of the difficulties created by disaster at home, from Poush 1, 2083 value added tax of 1 per cent will be kept only on electricity consumption above 150 units a month. This is expected to make the economic transactions of the electricity sector more formal.",
+          "deadline": {
+            "kind": "from_date",
+            "bs_year": 2083,
+            "bs_month": 9,
+            "bs_day": 1
+          }
+        },
+        {
+          "no": 23,
+          "theme": "tax",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "प्राइभेट इक्विटि र भेञ्चर क्यापिटललाई म्युचुअल फण्ड सरह आयकर छुट",
+          "title_en": "Private equity and venture capital funds get the same income tax exemption as mutual funds",
+          "detail_ne": "धितोपत्र बोर्डबाट स्वीकृति प्राप्त विशिष्टीकृत लगानी कोष जस्तै प्राइभेट इक्विटि/भेञ्चर क्यापिटललाई सामूहिक लगानी कोष (म्युचुअल फण्ड) सरह आयकर छुट दिई स्टार्ट-अप तथा नयाँ व्यवसायलाई लगानी गर्न प्रोत्साहित गरिनेछ।",
+          "detail_en": "Specialised investment funds approved by the Securities Board, such as private equity and venture capital, will be given the same income tax exemption as collective investment schemes (mutual funds), encouraging them to invest in start-ups and new businesses.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 24,
+          "theme": "external",
+          "agencies": [
+            "nrb"
+          ],
+          "title_ne": "औपचारिक माध्यमबाट रेमिट्यान्स पठाउनेलाई लक्षित प्रोत्साहन कार्यक्रम",
+          "title_en": "Incentives for remitting through formal channels",
+          "detail_ne": "नेपालमा आप्रवाह हुने रेमिट्‍यान्सलाई औपचारिक माध्यमबाट पठाउने कार्यलाई प्रोत्साहन गर्नका लागि एकीकृत विवरण तयार गर्न नेपाल राष्ट्र बैंकमार्फत आवश्यक व्यवस्था गरिने र औपचारिक माध्यमबाट रेमिट्‍यान्स पठाउने व्यक्ति लक्षित प्रोत्साहन कार्यक्रम सुरु गरिनेछ।",
+          "detail_en": "To encourage remittances flowing into Nepal to be sent through formal channels, arrangements will be made through Nepal Rastra Bank to prepare an integrated record, and an incentive programme targeted at those who remit through formal channels will be started.",
+          "deadline": {
+            "kind": "none"
+          }
+        },
+        {
+          "no": 25,
+          "theme": "land",
+          "agencies": [
+            "gon"
+          ],
+          "title_ne": "विशेष आर्थिक प्रशासनिक क्षेत्र (SEAZ): एकद्वार प्रणाली, विशेष वित्तीय व्यवस्था र नयाँ ऐन",
+          "title_en": "Special Economic Administrative Zone (SEAZ): single window, special financing and a new Act",
+          "detail_ne": "विशेष आर्थिक प्रशासनिक क्षेत्र (SEAZ) लाई लगानी, उत्पादन र निर्यातका लागि एकीकृत, स्वायत्त र प्रतिस्पर्धी आर्थिक-प्रशासनिक क्षेत्रका रूपमा विकास गर्न भूमि व्यवस्थापन, उद्योग दर्ता तथा स्वीकृति, राजस्व, भन्सार, श्रम, वातावरण लगायतका प्रशासनिक तथा नियामकीय सेवालाई एकीकृत एकद्वार प्रणालीअन्तर्गत ल्याइनेछ। संविधानप्रदत्त तहगत अधिकारको सीमाभित्र रही प्रदेश तथा स्थानीय तहबाट हुने दोहोरो कर तथा शुल्क संकलन बन्द गर्ने, दोहोरो अनुमति र अन्य प्रशासनिक झन्झट हटाइनेछ। विशेष आर्थिक क्षेत्रमा स्थापना हुने उद्योगलक्षित परियोजनामा आधारित कर्जा (Project Financing), दीर्घकालीन ऋण, जोखिम साझेदारी तथा कर्जा प्रत्याभूति (Credit Guarantee) सम्बन्धी विशेष वित्तीय व्यवस्था गर्नुका साथै उद्योगको स्वामित्व हस्तान्तरण, पुनर्संरचना वा बहिर्गमनका लागि सरल, स्पष्ट र समयबद्ध व्यवस्था (Exit Mechanism) कायम गरिनेछ। विद्यमान व्यवस्थाको व्यापक पुनरावलोकन गरी नयाँ विशेष आर्थिक प्रशासनिक क्षेत्र (SEAZ) ऐन आगामी ९० दिनभित्र तर्जुमा गरिनेछ।",
+          "detail_en": "To develop the Special Economic Administrative Zone (SEAZ) as an integrated, autonomous and competitive economic-administrative zone for investment, production and export, administrative and regulatory services such as land management, industry registration and approval, revenue, customs, labour and environment will be brought under an integrated single-window system. Within the limits of the powers the Constitution gives each tier, double collection of taxes and fees by the provincial and local levels will be stopped, and duplicate permits and other administrative hurdles removed. Special financial arrangements will be made for project financing targeted at industries set up in special economic zones, long-term loans, risk sharing and credit guarantees, and a simple, clear and time-bound exit mechanism kept for the transfer of ownership, restructuring or exit of industries. After a comprehensive review of the existing arrangements, a new Special Economic Administrative Zone (SEAZ) Act will be drafted within the next 90 days.",
+          "deadline": {
+            "kind": "within_days",
+            "days": 90,
+            "due_ad": "2027-02-28"
           }
         }
       ]
