@@ -186,7 +186,15 @@
           "detail_en": "The restructuring of the Nepal Stock Exchange will proceed immediately, as recommended in the report submitted on Poush 25, 2082 by the task force the Government formed for the exchange's institutional strengthening, structural reform and capacity building.",
           "deadline": {
             "kind": "immediate"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "२०८२ पुस २५",
+              "value_en": "Poush 25, 2082",
+              "label_ne": "कार्यदलले प्रतिवेदन पेश गरेको मिति",
+              "label_en": "Date the task force reported"
+            }
+          ]
         },
         {
           "no": 6,
@@ -453,6 +461,20 @@
               "text_ne": "सूचीकृत धितोपत्रको निःसर्गबाट भएको नोक्सानी समायोजनः दफा ९५ को उपदफा (२) को खण्ड (क) बमोजिम कर तिरेका बासिन्दा प्राकृतिक व्यक्ति वा बासिन्दा निकायले कुनै आय वर्षमा सूचीकृत धितोपत्रको निःसर्गबाट दफा ३७ बमोजिम गणना गरिएको नोक्सानी बेहोर्नु परेमा त्यस्तो नोक्सानी सोही आय वर्षमा सूचीकृत धितोपत्रको निःसर्गबाट गर्दा घाटा समायोजन गर्न पाउने व्यवस्था सम्बन्धमा अध्ययनसहित लाभकर गणना विधिमा सुधार गरी नाफा/घाटा कारोबार तथा राफसाफ प्रणालीबाट समायोजन गरी खुद लाभ भएमा मात्र उल्लिखित दरमा पुँजीगत लाभकर अन्तिम करका रूपमा लिने व्यवस्था गर्ने।",
               "text_en": "Loss offset on listed securities: where a resident natural person or resident entity that has paid tax under section 95(2)(a) suffers a loss, computed under section 37, on disposing of listed securities in an income year, that loss may be set against gains on listed securities in the same year. With a study, the gains calculation method will be reformed so that gains and losses are netted through the trading and clearing system and capital gains tax at the stated rates is taken as final tax only on the net gain."
             }
+          ],
+          "figures": [
+            {
+              "value_ne": "३.७५ प्रतिशत",
+              "value_en": "3.75%",
+              "label_ne": "एक वर्षभन्दा बढी राखिएको शेयरको लाभमा",
+              "label_en": "On gains from shares held more than a year"
+            },
+            {
+              "value_ne": "५ प्रतिशत",
+              "value_en": "5%",
+              "label_ne": "एक वर्ष वा कम राखिएको शेयरको लाभमा",
+              "label_en": "On gains from shares held a year or less"
+            }
           ]
         },
         {
@@ -467,7 +489,15 @@
           "detail_en": "Nepal Rastra Bank will promptly require the boards of banks and financial institutions to set an investment policy for secondary-market securities investments with a minimum holding period of 45 days, so as to reduce speculative risk.",
           "deadline": {
             "kind": "prompt"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "४५ दिन",
+              "value_en": "45 days",
+              "label_ne": "लगानीको आवधिक सीमा, कम्तीमा",
+              "label_en": "Holding period, at least"
+            }
+          ]
         }
       ]
     },
@@ -625,7 +655,27 @@
             "due_ad": "2026-12-15",
             "note_ne": "ब्याज अनुदान कार्यविधि १५ दिनभित्र; कर्जा तथा ब्याज मिनाहाको कार्यविधि ९० दिनभित्र",
             "note_en": "Interest grant procedure within 15 days; loan and interest waiver procedure within 90 days"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "१२ महिना",
+              "value_en": "12 months",
+              "label_ne": "ब्याज अनुदान पाइने अवधि",
+              "label_en": "Period the interest grant covers"
+            },
+            {
+              "value_ne": "१५ दिनभित्र",
+              "value_en": "Within 15 days",
+              "label_ne": "ब्याज अनुदानको कार्यविधि",
+              "label_en": "Interest grant procedure"
+            },
+            {
+              "value_ne": "९० दिनभित्र",
+              "value_en": "Within 90 days",
+              "label_ne": "कर्जा तथा ब्याज मिनाहाको कार्यविधि",
+              "label_en": "Loan and interest waiver procedure"
+            }
+          ]
         },
         {
           "no": 6,
@@ -643,7 +693,21 @@
             "bs_month": 8,
             "note_ne": "अनुदानको व्यवस्था तत्कालै; स्रोत व्यवस्थापन र निर्माण सुरु मंसिर महिनाभित्र; बोलपत्र आह्वान मंसिर मसान्तभित्र",
             "note_en": "Grant arranged at once; resources and the start of construction within Mangsir; tenders by the end of Mangsir"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "रु. ८ लाख",
+              "value_en": "NPR 800,000",
+              "label_ne": "पूर्ण क्षति भएको घर पुनर्निर्माणमा अनुदान, सम्म",
+              "label_en": "Grant to rebuild a fully damaged house, up to"
+            },
+            {
+              "value_ne": "मंसिर मसान्तभित्र",
+              "value_en": "By the end of Mangsir",
+              "label_ne": "सडक, झोलुङ्गे पुल र पक्की पुलको बोलपत्र आह्वान",
+              "label_en": "Tenders for roads, suspension bridges and bridges"
+            }
+          ]
         },
         {
           "no": 7,
@@ -693,7 +757,21 @@
             "due_ad": "2026-12-30",
             "note_ne": "दर पुनरावलोकन एवं प्रक्रियागत सुधार तीस दिनभित्र; उद्योग दर्ता, अनुमति र स्वीकृति प्रक्रिया ९० दिनभित्र",
             "note_en": "Rate review and procedural reform within thirty days; industry registration, permits and approvals within 90 days"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "तीस दिनभित्र",
+              "value_en": "Within thirty days",
+              "label_ne": "भन्सार तथा अन्तःशुल्क दर पुनरावलोकन",
+              "label_en": "Review of customs and excise rates"
+            },
+            {
+              "value_ne": "९० दिनभित्र",
+              "value_en": "Within 90 days",
+              "label_ne": "उद्योग दर्ता, अनुमति र स्वीकृति प्रक्रिया",
+              "label_en": "Industry registration, permits and approvals"
+            }
+          ]
         },
         {
           "no": 10,
@@ -753,7 +831,15 @@
             "kind": "within_days",
             "days": 30,
             "due_ad": "2026-12-30"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "एक प्रतिशत विन्दु",
+              "value_en": "1 percentage point",
+              "label_ne": "आधार दरमाथि बढीमा",
+              "label_en": "At most, over the base rate"
+            }
+          ]
         },
         {
           "no": 14,
@@ -785,7 +871,15 @@
             "kind": "within_days",
             "days": 30,
             "due_ad": "2026-12-30"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "रु. १० करोड",
+              "value_en": "NPR 100 million",
+              "label_ne": "योभन्दा बढी कर्जा लिने ठूला ऋणी",
+              "label_en": "Large borrowers: loans above this"
+            }
+          ]
         },
         {
           "no": 16,
@@ -817,7 +911,21 @@
             "kind": "within_days",
             "days": 60,
             "due_ad": "2027-01-29"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "८० प्रतिशत",
+              "value_en": "80%",
+              "label_ne": "सम्म वित्तीय लगानी",
+              "label_en": "Financing, up to"
+            },
+            {
+              "value_ne": "४० वर्ष",
+              "value_en": "40 years",
+              "label_ne": "सम्मको मोर्टगेज कर्जा",
+              "label_en": "Mortgage term, up to"
+            }
+          ]
         },
         {
           "no": 18,
@@ -878,7 +986,15 @@
           "detail_en": "The income tax rate on Nepali companies registered in Nepal that build software and earn foreign currency will be reviewed. The value added tax collected from such companies at export will be refunded within a week of the return being filed. The limit on such companies' use of the foreign currency they earn to import services needed for the business will also be raised. The Ministry of Finance and Nepal Rastra Bank will coordinate on permitting businesses and industries such as IT, hotels, food and cement, successful in terms of regular tax payment at home and of creating jobs, to invest or expand abroad.",
           "deadline": {
             "kind": "none"
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "एक हप्ताभित्र",
+              "value_en": "Within one week",
+              "label_ne": "विवरण पेश गरेपछि मूल्य अभिवृद्धि कर फिर्ता",
+              "label_en": "VAT refund after the return is filed"
+            }
+          ]
         },
         {
           "no": 22,
@@ -895,7 +1011,27 @@
             "bs_year": 2083,
             "bs_month": 9,
             "bs_day": 1
-          }
+          },
+          "figures": [
+            {
+              "value_ne": "१५० युनिट",
+              "value_en": "150 units",
+              "label_ne": "मासिक विद्युत उपभोग — योभन्दा बढीमा मात्र",
+              "label_en": "Monthly electricity use — only above this"
+            },
+            {
+              "value_ne": "१ प्रतिशत",
+              "value_en": "1%",
+              "label_ne": "मूल्य अभिवृद्धि कर",
+              "label_en": "Value added tax"
+            },
+            {
+              "value_ne": "२०८३ पौष १ गतेदेखि",
+              "value_en": "From Poush 1, 2083",
+              "label_ne": "लागू हुने",
+              "label_en": "In effect"
+            }
+          ]
         },
         {
           "no": 23,

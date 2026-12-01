@@ -358,7 +358,15 @@
     "filterAgency": "Implementing agency",
     "filterIssuer": "Issued by",
     "close": "Close",
-    "englishNote": "The detailed text of this measure is published in Nepali as decided by the Cabinet."
+    "englishNote": "The detailed text of this measure is published in Nepali as decided by the Cabinet.",
+    "viewStory": "Walk-through",
+    "viewGrid": "Grid",
+    "view": "View",
+    "storyRail": "Choose a measure",
+    "storyPrevious": "Previous",
+    "storyNext": "Next",
+    "storyCategory": "The {count} measures in this category",
+    "noMatch": "No measure matches."
   },
   "contact": {
     "title": "Single-window system for Rasuwa flood relief collection — contact details",
@@ -453,7 +461,20 @@
     "today": "Today",
     "fromIssue": "From the day of issue",
     "undatedSub": "To proceed; no date set",
-    "roadmapPick": "Show only these actions"
+    "roadmapPick": "Show only these actions",
+    "viewStory": "Walk-through",
+    "storyFigures": "Figures this point sets",
+    "storyWording": "As the document words it",
+    "storyRendering": "English rendering",
+    "storyOriginal": "Original Nepali wording",
+    "storyShare": "Responsible for {count} of {total} points",
+    "storyTheme": "The {count} points on this theme",
+    "storyRail": "Choose a point",
+    "storyPrevious": "Previous",
+    "storyNext": "Next",
+    "daysLeft": "{count} days left",
+    "dueToday": "Today",
+    "daysSince": "{count} days ago"
   },
   "disburse": {
     "title": "Fund usage and disbursement",

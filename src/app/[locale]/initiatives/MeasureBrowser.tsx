@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/Icon';
 import { formatNumber, type Locale } from '@/lib/format';
+import { MeasureStory } from './MeasureStory';
 
 export interface MeasureCategory {
   code: string;
@@ -39,7 +40,9 @@ const CATEGORY_ICONS: Record<string, 'customs' | 'tax' | 'loan' | 'insurance' | 
 };
 
 /**
- * The category cards, the 18-measure grid and the detail drawer.
+ * The category cards, the 18 measures and the detail drawer. The measures open as
+ * a walk-through — the Cabinet's wording of each beside a panel that draws it —
+ * and can be read as a grid instead.
  * Deep links: `?cat=<code>` pre-filters, `?m=<no>` opens a measure.
  */
 export function MeasureBrowser({
@@ -59,6 +62,7 @@ export function MeasureBrowser({
   const [query, setQuery] = useState('');
   const [agency, setAgency] = useState('');
   const [open, setOpen] = useState<number | null>(null);
+  const [view, setView] = useState<'story' | 'grid'>('story');
 
   // Deep links are read in the browser, so they work on the static edition too.
   useEffect(() => {
@@ -148,6 +152,22 @@ export function MeasureBrowser({
             </option>
           ))}
         </select>
+        <div className="tabs view" role="group" aria-label={t('view')}>
+          <button
+            type="button"
+            className={view === 'story' ? 'on' : ''}
+            onClick={() => setView('story')}
+          >
+            {t('viewStory')}
+          </button>
+          <button
+            type="button"
+            className={view === 'grid' ? 'on' : ''}
+            onClick={() => setView('grid')}
+          >
+            {t('viewGrid')}
+          </button>
+        </div>
         {(category || agency || query) && (
           <button
             type="button"
@@ -163,28 +183,40 @@ export function MeasureBrowser({
         )}
       </div>
 
-      <div className="meas">
-        {filtered.map((measure) => (
-          <div
-            key={measure.id}
-            className="m"
-            role="button"
-            tabIndex={0}
-            onClick={() => setOpen(measure.no)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                setOpen(measure.no);
-              }
-            }}
-          >
-            <em>{formatNumber(measure.no, locale)}</em>
-            <span className={`k ${measure.category_code}`}>{measure.category_code}</span>
-            <b>{locale === 'ne' ? measure.title_ne : measure.title_en}</b>
-            <i>{locale === 'ne' ? measure.agency_ne : measure.agency_en}</i>
-          </div>
-        ))}
-      </div>
+      {filtered.length === 0 ? (
+        <div className="empty">{t('noMatch')}</div>
+      ) : view === 'story' ? (
+        <MeasureStory
+          categories={categories}
+          measures={filtered}
+          all={measures}
+          icons={CATEGORY_ICONS}
+          onOpen={setOpen}
+        />
+      ) : (
+        <div className="meas">
+          {filtered.map((measure) => (
+            <div
+              key={measure.id}
+              className="m"
+              role="button"
+              tabIndex={0}
+              onClick={() => setOpen(measure.no)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  setOpen(measure.no);
+                }
+              }}
+            >
+              <em>{formatNumber(measure.no, locale)}</em>
+              <span className={`k ${measure.category_code}`}>{measure.category_code}</span>
+              <b>{locale === 'ne' ? measure.title_ne : measure.title_en}</b>
+              <i>{locale === 'ne' ? measure.agency_ne : measure.agency_en}</i>
+            </div>
+          ))}
+        </div>
+      )}
 
       {current ? (
         <div

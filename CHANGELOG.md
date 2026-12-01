@@ -4,6 +4,30 @@ All notable changes to रसुवा–भोटेकोशी बाढी �
 
 ## [Unreleased]
 
+### Added — a walk-through that draws each point beside its exact wording
+
+- **Action plans and the relief measures now open as a walk-through.** The points scroll
+  past in the document's own numbering and wording while a panel that stays in view
+  draws the point being read: its number and theme, the figures it sets, where its
+  deadline falls between the day of issue and the plan's last date (with today's mark
+  and the days left), the body it names and that body's share of the plan, and the other
+  points on the same theme. A rail of numbered dots stays at the top to jump between
+  points. On a phone there is no room for two columns, so each point carries its own
+  panel above its wording. The earlier views remain one tap away: cards and table for
+  the plans, the grid for the measures; the roadmap, filters and deep links
+  (`?a=<no>`, `?m=<no>`) work in every view.
+- **Figures in a panel are the document's own words.** Nineteen quantities are lifted
+  from the two plans — NPR 800,000 for a fully damaged house, 12 months of interest
+  grant, the NPR 100 million large-borrower threshold, 80 per cent financing over up to
+  40 years, 1 per cent VAT above 150 units, the 3.75 and 5 per cent capital gains rates,
+  the 45-day holding period — and each is highlighted in the wording it comes from. The
+  seed loader and `pnpm verify` refuse a figure that is not found word for word in its
+  point, or whose English carries different numbers from its Nepali. Points that state
+  no quantity show none; nothing is inferred.
+- In English a point shows its English rendering, with the original Nepali wording one
+  tap beneath it. For the relief measures the panel shows who the measure is for, its
+  period and the implementing office, and the step shows the Cabinet's wording.
+
 ### Added — the 25-point economic reform programme of Mangsir 14, 2083
 
 - **The Action Plans section now leads with the Ministry of Finance's "आर्थिक सुधार तथा

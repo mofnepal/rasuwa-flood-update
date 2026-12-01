@@ -199,14 +199,14 @@ test('the fund usage card shows the transfer out of the Fund and every onward di
   await expect(card).toContainText('15 affected local governments');
 });
 
-test('the action plan shows every action, and its roadmap filters the list', async ({ page }) => {
+test('the action plan shows every action, and its roadmap filters them', async ({ page }) => {
   await open(page, 'en/plans/');
   await expect(page.locator('h1')).toContainText('Government Action Plans');
-  // Every numbered action of the plan is listed, in the plan's own numbering.
-  const actions = page.locator('.plan-actions > li');
-  const total = await actions.count();
+  // Every numbered action of the plan is a step of the walk-through, in the plan's numbering.
+  const steps = page.locator('.story-step');
+  const total = await steps.count();
   expect(total).toBeGreaterThanOrEqual(21);
-  await expect(actions.first().locator('.no')).toHaveText('1');
+  await expect(page.locator('.story-rail .dots button')).toHaveCount(total);
   // The roadmap has one column per deadline; the numbers in it add up to the actions.
   const columns = page.locator('.roadmap .col');
   expect(await columns.count()).toBeGreaterThan(3);
@@ -215,16 +215,23 @@ test('the action plan shows every action, and its roadmap filters the list', asy
     .allInnerTexts()
     .then((texts) => texts.reduce((sum, text) => sum + Number(text.replace(/,/g, '')), 0));
   expect(counted).toBe(total);
-  // Choosing a deadline column narrows the list to that column's actions.
+  // Choosing a deadline column narrows the actions to that column's.
   const first = columns.first();
   const inColumn = await first.locator('.num').count();
   await first.locator('.head').click();
-  await expect(page.locator('.plan-actions > li')).toHaveCount(inColumn);
+  await expect(steps).toHaveCount(inColumn);
   await page.locator('.planfilters .btn').click();
-  await expect(page.locator('.plan-actions > li')).toHaveCount(total);
-  // An action opens to its full wording and names the body responsible.
-  await actions.nth(6).locator('.ttl').click();
-  await expect(actions.nth(6).locator('.detail')).toContainText('Responsible');
+  await expect(steps).toHaveCount(total);
+  // The same actions as a list of cards: one opens to its full wording and its body.
+  await page.locator('.planfilters .tabs.view button', { hasText: 'Cards' }).click();
+  const cards = page.locator('.plan-actions > li');
+  await expect(cards).toHaveCount(total);
+  await expect(cards.first().locator('.no')).toHaveText('1');
+  await cards.nth(6).locator('.ttl').click();
+  await expect(cards.nth(6).locator('.detail')).toContainText('Responsible');
+  // And as a table.
+  await page.locator('.planfilters .tabs.view button', { hasText: 'Table' }).click();
+  await expect(page.locator('.plan-table tbody tr')).toHaveCount(total);
 });
 
 test('the reform programme dates its day-count deadlines, and the earlier plan stays reachable', async ({
@@ -233,7 +240,7 @@ test('the reform programme dates its day-count deadlines, and the earlier plan s
   await open(page, 'en/plans/');
   // The latest plan leads the page: the 25-point programme of Mangsir 14, 2083.
   await expect(page.locator('body')).toContainText('25-point Economic Reform Programme');
-  await expect(page.locator('.plan-actions > li')).toHaveCount(25);
+  await expect(page.locator('.story-step')).toHaveCount(25);
   // Three deadlines within a day of each other share one mark, a row for each.
   const cluster = page.locator('.roadmap .col.cluster');
   await expect(cluster).toHaveCount(1);
@@ -244,18 +251,73 @@ test('the reform programme dates its day-count deadlines, and the earlier plan s
   ]);
   // "Within 30 days" runs from the announcement: 30 November + 30 days.
   await page.locator('.planfilters select').nth(2).selectOption({ label: 'Within 30 days' });
-  await expect(page.locator('.plan-actions > li')).toHaveCount(6);
-  await expect(page.locator('.plan-actions > li').first()).toContainText('30 Dec 2026');
+  await expect(page.locator('.story-step')).toHaveCount(6);
+  await expect(page.locator('.story-step').first()).toContainText('30 Dec 2026');
   // The capital market plan keeps its own page.
   await open(page, 'en/plans/capital-market-action-plan-2083/');
-  await expect(page.locator('.plan-actions > li')).toHaveCount(21);
+  await expect(page.locator('.story-step')).toHaveCount(21);
   await expect(page.locator('.roadmap .col.cluster')).toHaveCount(0);
 });
 
 test('an action of the plan can be deep-linked', async ({ page }) => {
   await open(page, 'ne/plans/?a=21');
-  await expect(page.locator('#action-21.open .detail')).toBeVisible();
-  await expect(page.locator('#action-21 .detail')).toContainText('नेपाल राष्ट्र बैंक');
+  await expect(page.locator('#action-21')).toBeInViewport();
+  await expect(page.locator('#action-21.on')).toHaveCount(1);
+  await expect(page.locator('#action-21 .wording')).toContainText('विदेशमा लगानी');
+  await expect(page.locator('#action-21 .who')).toContainText('नेपाल राष्ट्र बैंक');
+});
+
+test('the walk-through draws each point beside its own wording', async ({ page }, testInfo) => {
+  const phone = testInfo.project.name === 'mobile';
+  // Beside the list on a wide screen; above each point's wording on a phone.
+  const panel = (no: number) =>
+    phone ? page.locator(`#action-${no} .story-inline`) : page.locator('.story-stage');
+  await open(page, 'en/plans/?a=17');
+  await expect(page.locator('#action-17.on')).toHaveCount(1);
+  await expect(page.locator('.story-stage')).toBeVisible({ visible: !phone });
+  await expect(panel(17).locator('.pv-no b')).toHaveText('17');
+  // The figures drawn are the point's own, and are marked in its wording.
+  await expect(panel(17).locator('.pv-figs b')).toHaveText(['80%', '40 years']);
+  await expect(page.locator('#action-17 .wording mark')).toHaveText(['80 per cent', '40 years']);
+  // "Within 60 days" of 30 November 2026.
+  await expect(panel(17).locator('.dtrack')).toContainText('Within 60 days');
+  await expect(panel(17).locator('.dtrack')).toContainText('29 Jan 2027');
+  // The original Nepali stands behind the English rendering.
+  await page.locator('#action-17 .original summary').click();
+  await expect(page.locator('#action-17 .original')).toContainText('८० प्रतिशतसम्म');
+  // The rail moves the walk-through on to another point.
+  await page.locator('.story-rail .dots button', { hasText: /^18$/ }).click();
+  await expect(page.locator('#action-18.on')).toHaveCount(1);
+  await expect(panel(18).locator('.pv-no b')).toHaveText('18');
+  await page.locator('.story-rail .turn').last().click();
+  await expect(page.locator('#action-19.on')).toHaveCount(1);
+
+  // In Nepali the figure is the announcement's own words.
+  await open(page, 'ne/plans/?a=6');
+  await expect(panel(6).locator('.pv-figs b').first()).toHaveText('रु. ८ लाख');
+  await expect(page.locator('#action-6 .wording mark').first()).toHaveText('रु. ८ लाख');
+  const over = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(over).toBeLessThanOrEqual(1);
+});
+
+test('the relief measures open as a walk-through, and as a grid', async ({ page }, testInfo) => {
+  const phone = testInfo.project.name === 'mobile';
+  await open(page, 'ne/initiatives/');
+  const steps = page.locator('.story-step');
+  await expect(steps).toHaveCount(18);
+  await expect(page.locator('.story-rail .dots button')).toHaveCount(18);
+  // Each step carries the Cabinet's wording; the panel says who the measure is for.
+  await expect(steps.first().locator('.wording')).toContainText('मन्त्रिपरिषद् निर्णयको व्यहोरा');
+  const panel = phone ? steps.first().locator('.story-inline') : page.locator('.story-stage');
+  await expect(panel.locator('.pv-no b')).toHaveText('१');
+  await expect(panel).toContainText('कसलाई');
+  // A category narrows the walk-through; the grid shows the same measures.
+  await page.locator('.cats .cat').first().click();
+  await expect(steps).toHaveCount(3);
+  await page.locator('.filters .tabs.view button').nth(1).click();
+  await expect(page.locator('.meas .m')).toHaveCount(3);
 });
 
 test('a relief measure can be deep-linked and opens its drawer', async ({ page }) => {

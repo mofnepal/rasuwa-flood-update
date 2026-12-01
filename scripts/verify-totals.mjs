@@ -20,6 +20,36 @@ const n = (v) => (v == null ? 0 : Number(v));
 const money = (v) =>
   v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+// The numbers a figure's wording carries, smallest first: "रु. ८ लाख" and "NPR 800,000"
+// both give [800000]. Kept in step with figureNumbers() in src/lib/action-plan.ts.
+const NUMBER_WORDS = { एक: 1, तीस: 30, one: 1, thirty: 30 };
+const MULTIPLIERS = {
+  लाख: 1e5,
+  करोड: 1e7,
+  अर्ब: 1e9,
+  lakh: 1e5,
+  crore: 1e7,
+  million: 1e6,
+  billion: 1e9,
+};
+function figureNumbers(text) {
+  const tokens = text
+    .replace(/[०-९]/g, (digit) => '०१२३४५६७८९'.indexOf(digit))
+    .toLowerCase()
+    .replace(/(\d),(?=\d)/g, '$1')
+    .split(/[^\p{L}\p{M}\d.]+/u)
+    .map((token) => token.replace(/^\.+|\.+$/g, ''))
+    .filter(Boolean);
+  const numbers = [];
+  tokens.forEach((token, index) => {
+    const leading = /^\d+(\.\d+)?/.exec(token)?.[0];
+    const value = leading != null ? Number(leading) : NUMBER_WORDS[token];
+    if (value == null) return;
+    numbers.push(value * (MULTIPLIERS[tokens[index + 1] ?? ''] ?? 1));
+  });
+  return numbers.sort((a, b) => a - b);
+}
+
 let checks = 0;
 let failures = 0;
 const notes = [];
@@ -567,6 +597,29 @@ for (const plan of plans) {
       ).length,
       dayCounted.length,
     );
+  // A figure drawn beside an action must be the action's own words, and its English
+  // must carry the same numbers.
+  const figures = x.actions.flatMap((a) =>
+    (a.figures ?? []).map((figure) => ({
+      figure,
+      text: [a.detail_ne, ...(a.sub_items ?? []).map((item) => item.text_ne)].join(' '),
+    })),
+  );
+  if (figures.length) {
+    check(
+      `${label}: every figure shown is found word for word in its action`,
+      figures.filter(({ figure, text }) => text.includes(figure.value_ne)).length,
+      figures.length,
+    );
+    check(
+      `${label}: every figure carries the same numbers in both languages`,
+      figures.filter(
+        ({ figure }) =>
+          figureNumbers(figure.value_ne).join() === figureNumbers(figure.value_en).join(),
+      ).length,
+      figures.length,
+    );
+  }
   if (printed.action_plans?.[plan.slug])
     check(
       `${label}: actions as the document numbers them`,

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { BS_MONTHS_EN, BS_MONTHS_NE, BS_MONTH_DAYS, bsToAd } from './bs';
-import { toNepaliDigits, type Locale } from './format';
+import { toWesternDigits, toNepaliDigits, type Locale } from './format';
 
 /**
  * A government action plan — a numbered list of actions, each with the body the
@@ -40,6 +40,18 @@ const subItemSchema = z.object({
   deadline: deadlineSchema.optional(),
 });
 
+/**
+ * A quantity the action itself states — an amount, a rate, a period — lifted out so
+ * the walk-through can draw it. `value_ne` is the document's own words and must be
+ * found in the action's Nepali text; the label says what the quantity is.
+ */
+const figureSchema = z.object({
+  value_ne: z.string().min(1),
+  value_en: z.string().min(1),
+  label_ne: z.string().min(1),
+  label_en: z.string().min(1),
+});
+
 export const actionSchema = z.object({
   no: z.number().int().positive(),
   theme: z.string(),
@@ -50,6 +62,7 @@ export const actionSchema = z.object({
   detail_en: z.string(),
   deadline: deadlineSchema,
   sub_items: z.array(subItemSchema).optional(),
+  figures: z.array(figureSchema).max(3).optional(),
   /// What the ministry reports about the action; every action starts `planned`.
   status: z.enum(['planned', 'in_progress', 'done']).optional(),
 });
@@ -77,6 +90,7 @@ export const actionPlanSchema = z.object({
 });
 
 export type PlanDeadline = z.infer<typeof deadlineSchema>;
+export type PlanFigure = z.infer<typeof figureSchema>;
 export type PlanAction = z.infer<typeof actionSchema>;
 export type ActionPlanData = z.infer<typeof actionPlanSchema>;
 
@@ -180,6 +194,43 @@ export function dueAfterDays(issuedAd: string, days: number): string {
   return new Date(Date.parse(`${issuedAd}T00:00:00.000Z`) + days * MS_PER_DAY)
     .toISOString()
     .slice(0, 10);
+}
+
+/** Every Nepali sentence of an action: its wording and that of its sub-items. */
+export function actionTextNe(action: PlanAction): string {
+  return [action.detail_ne, ...(action.sub_items ?? []).map((item) => item.text_ne)].join(' ');
+}
+
+const NUMBER_WORDS: Record<string, number> = { एक: 1, तीस: 30, one: 1, thirty: 30 };
+const MULTIPLIERS: Record<string, number> = {
+  लाख: 1e5,
+  करोड: 1e7,
+  अर्ब: 1e9,
+  lakh: 1e5,
+  crore: 1e7,
+  million: 1e6,
+  billion: 1e9,
+};
+
+/**
+ * The numbers a figure's wording carries, smallest first — "रु. ८ लाख" and
+ * "NPR 800,000" both give [800000] — so the two languages can be held to each other.
+ */
+export function figureNumbers(text: string): number[] {
+  const tokens = toWesternDigits(text)
+    .toLowerCase()
+    .replace(/(\d),(?=\d)/g, '$1')
+    .split(/[^\p{L}\p{M}\d.]+/u)
+    .map((token) => token.replace(/^\.+|\.+$/g, ''))
+    .filter(Boolean);
+  const numbers: number[] = [];
+  tokens.forEach((token, index) => {
+    const leading = /^\d+(\.\d+)?/.exec(token)?.[0];
+    const value = leading != null ? Number(leading) : NUMBER_WORDS[token];
+    if (value == null) return;
+    numbers.push(value * (MULTIPLIERS[tokens[index + 1] ?? ''] ?? 1));
+  });
+  return numbers.sort((a, b) => a - b);
 }
 
 export function themeName(plan: ActionPlanData, code: string, locale: Locale): string {

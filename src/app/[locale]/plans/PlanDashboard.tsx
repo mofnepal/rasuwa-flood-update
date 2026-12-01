@@ -23,13 +23,16 @@ import {
   type ActionPlanData,
   type PlanAction,
 } from '@/lib/action-plan';
+import { PlanStory } from './PlanStory';
 
 /** Marks closer than this share of the axis are drawn as one, a row for each deadline. */
 const CLUSTER_GAP = 6;
 
 /**
- * The roadmap and the action list of one plan, with the filters that join them:
- * choosing a deadline column, a theme or a body narrows the list beneath.
+ * The roadmap and the actions of one plan, with the filters that join them:
+ * choosing a deadline column, a theme or a body narrows what is shown beneath.
+ * The actions open as a walk-through — each one's wording beside a panel that
+ * draws it — and can be read as a list of cards or a table instead.
  * Deep link: `?a=<no>` opens that action.
  */
 export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issuedAt: string }) {
@@ -40,15 +43,28 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
   const [deadline, setDeadline] = useState('');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<number | null>(null);
-  const [view, setView] = useState<'cards' | 'table'>('cards');
+  const [view, setView] = useState<'story' | 'cards' | 'table'>('story');
 
   // Read in the browser, so it works on the static edition too.
   useEffect(() => {
     const linked = Number(new URLSearchParams(window.location.search).get('a'));
-    if (linked) {
-      setOpen(linked);
-      document.getElementById(`action-${linked}`)?.scrollIntoView({ block: 'start' });
-    }
+    if (!linked) return;
+    setOpen(linked);
+    // Once now, and once after the charts above have taken their height — unless the
+    // reader has already moved on by then.
+    const jump = () =>
+      document
+        .getElementById(`action-${linked}`)
+        ?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    jump();
+    const settled = window.setTimeout(jump, 600);
+    const cancel = () => window.clearTimeout(settled);
+    const moves = ['pointerdown', 'wheel', 'keydown', 'touchstart'] as const;
+    moves.forEach((type) => window.addEventListener(type, cancel, { once: true, passive: true }));
+    return () => {
+      cancel();
+      moves.forEach((type) => window.removeEventListener(type, cancel));
+    };
   }, []);
 
   const columns = useMemo(() => actionsByDeadline(plan), [plan]);
@@ -135,11 +151,10 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
   };
 
   // Today's mark is placed in the browser, on Nepal's calendar day.
-  const [today, setToday] = useState<number | null>(null);
-  useEffect(() => {
-    const now = kathmanduDay(new Date()).getTime();
-    setToday(now >= span.startMs && now <= span.endMs ? span.at(now) : null);
-  }, [span]);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+  useEffect(() => setNowMs(kathmanduDay(new Date()).getTime()), []);
+  const today =
+    nowMs != null && nowMs >= span.startMs && nowMs <= span.endMs ? span.at(nowMs) : null;
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -329,6 +344,13 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
         <div className="tabs view" role="group" aria-label={t('view')}>
           <button
             type="button"
+            className={view === 'story' ? 'on' : ''}
+            onClick={() => setView('story')}
+          >
+            {t('viewStory')}
+          </button>
+          <button
+            type="button"
             className={view === 'cards' ? 'on' : ''}
             onClick={() => setView('cards')}
           >
@@ -352,6 +374,8 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
       {/* ── the actions ─────────────────────────────────────────────────── */}
       {filtered.length === 0 ? (
         <div className="empty">{t('noMatch')}</div>
+      ) : view === 'story' ? (
+        <PlanStory plan={plan} actions={filtered} issuedAt={issuedAt} span={span} nowMs={nowMs} />
       ) : view === 'table' ? (
         <div className="tscroll">
           <table className="tbl plan-table">

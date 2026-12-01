@@ -22,7 +22,12 @@ import {
 import { attachmentKindOf, putLocalFile } from '../src/lib/storage';
 import { suggestSector } from '../src/lib/sectors';
 import { parseBsLabel, bsToAd } from '../src/lib/bs';
-import { actionPlanSchema, dueAfterDays } from '../src/lib/action-plan';
+import {
+  actionPlanSchema,
+  actionTextNe,
+  dueAfterDays,
+  figureNumbers,
+} from '../src/lib/action-plan';
 import { DISASTER_SLUG, SETTING_KEYS } from '../src/lib/constants';
 
 const prisma = new PrismaClient();
@@ -615,6 +620,17 @@ async function main() {
           throw new Error(
             `action plan ${plan.slug}: action ${action.no} has unknown agency ${code}`,
           );
+      // A figure is the document's own words, and says the same in both languages.
+      for (const figure of action.figures ?? []) {
+        if (!actionTextNe(action).includes(figure.value_ne))
+          throw new Error(
+            `action plan ${plan.slug}: action ${action.no} does not state "${figure.value_ne}"`,
+          );
+        if (figureNumbers(figure.value_ne).join() !== figureNumbers(figure.value_en).join())
+          throw new Error(
+            `action plan ${plan.slug}: action ${action.no}: "${figure.value_en}" is not "${figure.value_ne}"`,
+          );
+      }
     }
     const originalId = plan.original_file ? await attach(plan.original_file, publisherId) : null;
     await prisma.actionPlan.create({
