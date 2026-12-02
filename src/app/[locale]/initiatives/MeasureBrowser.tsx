@@ -62,7 +62,7 @@ export function MeasureBrowser({
   const [query, setQuery] = useState('');
   const [agency, setAgency] = useState('');
   const [open, setOpen] = useState<number | null>(null);
-  const [view, setView] = useState<'story' | 'grid'>('story');
+  const [view, setView] = useState<'grid' | 'story'>('grid');
 
   // Deep links are read in the browser, so they work on the static edition too.
   useEffect(() => {
@@ -71,6 +71,8 @@ export function MeasureBrowser({
     const linkedMeasure = Number(search.get('m'));
     if (linkedCategory) setCategory(linkedCategory);
     if (linkedMeasure) setOpen(linkedMeasure);
+    // The grid opens first; `?v=story` links straight into the walk-through.
+    if (search.get('v') === 'story') setView('story');
   }, []);
 
   const agencies = useMemo(
@@ -155,17 +157,17 @@ export function MeasureBrowser({
         <div className="tabs view" role="group" aria-label={t('view')}>
           <button
             type="button"
-            className={view === 'story' ? 'on' : ''}
-            onClick={() => setView('story')}
-          >
-            {t('viewStory')}
-          </button>
-          <button
-            type="button"
             className={view === 'grid' ? 'on' : ''}
             onClick={() => setView('grid')}
           >
             {t('viewGrid')}
+          </button>
+          <button
+            type="button"
+            className={view === 'story' ? 'on' : ''}
+            onClick={() => setView('story')}
+          >
+            {t('viewStory')}
           </button>
         </div>
         {(category || agency || query) && (

@@ -43,11 +43,14 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
   const [deadline, setDeadline] = useState('');
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState<number | null>(null);
-  const [view, setView] = useState<'story' | 'cards' | 'table'>('story');
+  const [view, setView] = useState<'cards' | 'story' | 'table'>('cards');
 
   // Read in the browser, so it works on the static edition too.
   useEffect(() => {
-    const linked = Number(new URLSearchParams(window.location.search).get('a'));
+    const search = new URLSearchParams(window.location.search);
+    // The cards open first; `?v=story` links straight into the walk-through.
+    if (search.get('v') === 'story') setView('story');
+    const linked = Number(search.get('a'));
     if (!linked) return;
     setOpen(linked);
     // Once now, and once after the charts above have taken their height — unless the
@@ -344,17 +347,17 @@ export function PlanDashboard({ plan, issuedAt }: { plan: ActionPlanData; issued
         <div className="tabs view" role="group" aria-label={t('view')}>
           <button
             type="button"
-            className={view === 'story' ? 'on' : ''}
-            onClick={() => setView('story')}
-          >
-            {t('viewStory')}
-          </button>
-          <button
-            type="button"
             className={view === 'cards' ? 'on' : ''}
             onClick={() => setView('cards')}
           >
             {t('viewCards')}
+          </button>
+          <button
+            type="button"
+            className={view === 'story' ? 'on' : ''}
+            onClick={() => setView('story')}
+          >
+            {t('viewStory')}
           </button>
           <button
             type="button"

@@ -6,16 +6,18 @@ All notable changes to रसुवा–भोटेकोशी बाढी �
 
 ### Added — a walk-through that draws each point beside its exact wording
 
-- **Action plans and the relief measures now open as a walk-through.** The points scroll
+- **Action plans and the relief measures can be read as a walk-through.** The points scroll
   past in the document's own numbering and wording while a panel that stays in view
   draws the point being read: its number and theme, the figures it sets, where its
   deadline falls between the day of issue and the plan's last date (with today's mark
   and the days left), the body it names and that body's share of the plan, and the other
   points on the same theme. A rail of numbered dots stays at the top to jump between
   points. On a phone there is no room for two columns, so each point carries its own
-  panel above its wording. The earlier views remain one tap away: cards and table for
-  the plans, the grid for the measures; the roadmap, filters and deep links
-  (`?a=<no>`, `?m=<no>`) work in every view.
+  panel above its wording. The pages still open on their earlier views — cards for the
+  plans, the grid for the measures — with the walk-through one tap away in the view
+  switch; the roadmap and filters work in every view. A link to a point (`?a=<no>`)
+  opens its card, and with `&v=story` opens the walk-through at that point; `?v=story`
+  alone opens the walk-through from the top.
 - **Figures in a panel are the document's own words.** Nineteen quantities are lifted
   from the two plans — NPR 800,000 for a fully damaged house, 12 months of interest
   grant, the NPR 100 million large-borrower threshold, 80 per cent financing over up to
