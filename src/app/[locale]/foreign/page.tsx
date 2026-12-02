@@ -89,8 +89,12 @@ export default async function ForeignPage({ params }: { params: Promise<{ locale
     source_short_en: row.source_short_en,
   }));
 
+  // Only deposits verified in the Fund's records are drawn. The Prime Minister's Office
+  // list holds pledges and aid through partners, and repeats some verified deposits, so
+  // adding the two would count the same money twice.
   const byType = new Map<string, number>();
   for (const row of rows) {
+    if (!row.in_fund) continue;
     byType.set(
       row.contributor_type,
       (byType.get(row.contributor_type) ?? 0) + Number(row.amount_usd ?? 0),
@@ -149,6 +153,18 @@ export default async function ForeignPage({ params }: { params: Promise<{ locale
         />
       </section>
 
+      {/* The named deposits are part of the total; the rest carries no name. */}
+      {totals.foreign.unattributed_usd > 0 ? (
+        <Note>
+          {t('unnamedNote', {
+            total: formatUSD(totals.foreign.total_usd, locale),
+            identified: formatUSD(totals.foreign.identified_usd, locale),
+            count: formatNumber(totals.foreign.identified_count, locale),
+            rest: formatUSD(totals.foreign.unattributed_usd, locale),
+          })}
+        </Note>
+      ) : null}
+
       {/* ── by contributor type, beside the donate panel ─────────────────── */}
       <section className="grid g64">
         <Card>
@@ -171,7 +187,9 @@ export default async function ForeignPage({ params }: { params: Promise<{ locale
               </Chip>
             ))}
           </div>
-          <Note>{t('byTypeNote')}</Note>
+          <Note>
+            {t('byTypeNote', { total: formatUSD(totals.foreign.identified_usd, locale) })}
+          </Note>
         </Card>
         <DonateCard />
       </section>

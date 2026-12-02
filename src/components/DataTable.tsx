@@ -48,6 +48,8 @@ interface DataTableProps<T> {
   urlParams?: { query?: string; filters?: Record<string, string> };
   /** Formats the footer sum, e.g. as NPR. */
   formatTotal?: (value: number) => string;
+  /** What the footer total counts, where that is not every row shown. */
+  totalLabel?: string;
   /** Locale-aware digits for counts and page numbers. */
   formatCount?: (value: number) => string;
 }
@@ -66,6 +68,7 @@ export function DataTable<T>({
   csvName = 'data.csv',
   urlParams,
   formatTotal,
+  totalLabel,
   formatCount = (value) => String(value),
 }: DataTableProps<T>) {
   const t = useTranslations('table');
@@ -308,6 +311,7 @@ export function DataTable<T>({
           {sum !== null && formatTotal ? (
             <>
               {' · '}
+              {totalLabel ? `${totalLabel}: ` : null}
               <b>{formatTotal(sum)}</b>
             </>
           ) : null}

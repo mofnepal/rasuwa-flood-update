@@ -114,6 +114,37 @@ test('the foreign register lists the Prime Minister’s Office support beside ve
   await expect(register.locator('tbody tr')).toHaveCount(2);
 });
 
+test('the foreign page adds up only what the Fund has verified', async ({ page }) => {
+  await open(page, 'en/foreign/');
+  // The named deposits are part of the total; the rest is stated, not left to be guessed.
+  // 29,905,396 deposited − 11,215,654 named = 18,689,742.
+  const unnamed = page.locator('main .note').first();
+  await expect(unnamed).toContainText('USD 29,905,396');
+  await expect(unnamed).toContainText('USD 11,215,654');
+  await expect(unnamed).toContainText('USD 18,689,742');
+  // The chart draws verified deposits only: 10,000,000 + 1,200,000 + 15,654 = 11,215,654.
+  // Sri Lanka's USD 1,000,000 is also on the Prime Minister's Office list, and is not
+  // counted a second time.
+  const byType = page.locator('.card', { hasText: 'Verified in the Fund, by contributor type' });
+  await expect(byType.locator('.chips .chip')).toHaveText([
+    'Corporation: USD 10,000,000',
+    'Government / Embassy: USD 1,200,000',
+    'Institutional: USD 15,654',
+  ]);
+  await expect(byType).not.toContainText('Multilateral');
+  await expect(byType.locator('.note')).toContainText('USD 11,215,654');
+  // The register's footer totals the Fund's own rows only:
+  // 1,508,800,000 + 152,410,000 + 30,176,000 + 2,361,875.52 = 1,693,747,875.52.
+  const register = page.locator('#register');
+  await expect(register.locator('.tfoot')).toContainText(
+    'Verified in the Fund: NPR 1,69,37,47,876',
+  );
+  // Rows from the Prime Minister's Office add nothing to it, whatever they state in rupees.
+  await register.locator('select').first().selectOption({ label: "Prime Minister's Office" });
+  await expect(register).toContainText('NPR 1,00,00,000');
+  await expect(register.locator('.tfoot')).toContainText('Verified in the Fund: NPR 0');
+});
+
 test('announced domestic support is listed on the contributions page and never counted', async ({
   page,
 }) => {

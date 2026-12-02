@@ -4,6 +4,30 @@ All notable changes to रसुवा–भोटेकोशी बाढी �
 
 ## [Unreleased]
 
+### Fixed — the foreign assistance page adds up only what the Fund has verified
+
+A reader asked why "Total USD" (29,905,396) is larger than the four named deposits
+(11,215,654), and why the figures on the page summed to USD 81,689,454. The sources tie;
+the page's own presentation did not make the difference clear, and in two places added
+what its notes say is not added.
+
+- **The contributor-type chart draws verified deposits only**: Corporation USD
+  10,000,000, Government / Embassy USD 1,200,000, Institutional USD 15,654 — USD
+  11,215,654, the "Verified in the Fund" figure. It used to add the Prime Minister's
+  Office list on top (USD 81,689,454 in all), which holds pledges and aid through
+  partners and repeats deposits already verified: Sri Lanka's USD 1,000,000 was drawn
+  twice, and China appeared under both its USD 200,000 cheque and the Office's
+  "NPR 300 million (~USD 2 million)".
+- **The register's footer totals the Fund's own rows only**, and says so: "Verified in
+  the Fund: NPR 1,69,37,47,876" (1,508,800,000 + 152,410,000 + 30,176,000 +
+  2,361,875.52). It used to read NPR 1,70,69,47,876, which included the NPR 10,000,000
+  and NPR 3,200,000 the Office reports for Veel and for Bhutan Airlines & Drukair,
+  although the note above the register says those rows are not added to any total.
+- **The part of the total that carries no name is stated**: of USD 29,905,396 deposited,
+  USD 11,215,654 is identified by contributor name and the remaining USD 18,689,742 is
+  not listed by contributor name.
+- No source figure and no total changes. The grand total stays NPR 17,631,732,050.87.
+
 ### Added — a walk-through that draws each point beside its exact wording
 
 - **Action plans and the relief measures can be read as a walk-through.** The points scroll

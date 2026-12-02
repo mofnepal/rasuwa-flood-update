@@ -44,6 +44,11 @@ const enForeign = await text('/en/foreign');
 check(enForeign.includes('USD 29,905,396'), 'foreign total USD 29,905,396');
 check(enForeign.includes('USD 11,215,654'), 'identified USD 11,215,654 (register tile)');
 check(enForeign.includes('USD 70,473,800'), 'reported international support USD 70,473,800');
+check(enForeign.includes('USD 18,689,742'), 'deposited but not named USD 18,689,742');
+check(
+  !enForeign.includes('USD 39,103,800') && !enForeign.includes('USD 27,500,000'),
+  'the contributor-type chart draws verified deposits only',
+);
 
 const enContrib = await text('/en/contributions');
 check(enContrib.includes('NPR 2,73,76,30,634'), 'handovers NPR 2,737,630,633.82');

@@ -131,7 +131,8 @@ export function ForeignRegister({ rows }: { rows: ForeignRow[] }) {
       label: t('nprEquiv'),
       className: 'amt',
       value: (row) => row.amount_npr_equiv,
-      total: (row) => row.amount_npr_equiv,
+      // Only the Fund's own rows are totalled: the others are listed, not counted.
+      total: (row) => (row.in_fund ? row.amount_npr_equiv : 0),
       render: (row) => (row.amount_npr_equiv ? formatNPR(row.amount_npr_equiv, locale) : '—'),
     },
     {
@@ -172,6 +173,7 @@ export function ForeignRegister({ rows }: { rows: ForeignRow[] }) {
       urlParams={{ query: 'q' }}
       formatCount={count}
       formatTotal={(value) => formatNPR(value, locale)}
+      totalLabel={t('registerTotalLabel')}
       chips={[
         { key: 'country', label: t('chipCountries'), test: (row) => category(row) === 'country' },
         {
