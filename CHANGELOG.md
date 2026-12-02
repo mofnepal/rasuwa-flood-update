@@ -24,8 +24,9 @@ what its notes say is not added.
   and NPR 3,200,000 the Office reports for Veel and for Bhutan Airlines & Drukair,
   although the note above the register says those rows are not added to any total.
 - **The part of the total that carries no name is stated**: of USD 29,905,396 deposited,
-  USD 11,215,654 is identified by contributor name and the remaining USD 18,689,742 is
-  not listed by contributor name.
+  USD 11,215,654 is verified by contributor name in the Fund's records; the remaining
+  USD 18,689,742 was deposited in the same accounts and its contributor-wise details are
+  not included in the portal.
 - No source figure and no total changes. The grand total stays NPR 17,631,732,050.87.
 
 ### Added — a walk-through that draws each point beside its exact wording
