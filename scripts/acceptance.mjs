@@ -50,6 +50,12 @@ check(
   'the contributor-type chart draws verified deposits only',
 );
 
+const enRescue = await text('/en/rescue');
+check(
+  enRescue.includes('3,915') && enRescue.includes('3,292') && enRescue.includes('623'),
+  'declared dead 3,915 = 3,292 Nepali + 623 foreign nationals',
+);
+
 const enContrib = await text('/en/contributions');
 check(enContrib.includes('NPR 2,73,76,30,634'), 'handovers NPR 2,737,630,633.82');
 check(/485 entries/.test(enContrib), 'handover register is 485 entries');

@@ -337,7 +337,16 @@
     "cashSupportFamilies": "Cash support from the Government of Nepal",
     "dnaDeceased": "Deceased",
     "dnaRelatives": "Relatives",
-    "flightsToday": "{count} flights today"
+    "flightsToday": "{count} flights today",
+    "declaredDead": "declared dead",
+    "declaredNepali": "Nepali nationals",
+    "declaredForeign": "Foreign nationals",
+    "declaredDistricts": "from {count} districts",
+    "declaredCountries": "from {count} countries",
+    "declaredDecision": "Decision: {date}",
+    "declaredRegistration": "Registration of death — foreign nationals",
+    "declaredMore": "Read the full notice",
+    "declaredBesideNote": "The notice does not state how the {declared} persons declared dead relate to the {missing} persons reported missing and the {casualties} deaths recorded in the Authority's report of {date}. Each figure is presented as published by the Authority; the figures have not been added together or adjusted against one another."
   },
   "initiatives": {
     "title": "Government initiatives",

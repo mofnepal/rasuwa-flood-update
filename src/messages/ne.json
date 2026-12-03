@@ -337,7 +337,16 @@
     "cashSupportFamilies": "नेपाल सरकारबाट नगद सहयोग",
     "dnaDeceased": "मृतक",
     "dnaRelatives": "आफन्त",
-    "flightsToday": "आज {count} उडान"
+    "flightsToday": "आज {count} उडान",
+    "declaredDead": "मृत घोषित",
+    "declaredNepali": "नेपाली नागरिक",
+    "declaredForeign": "विदेशी नागरिक",
+    "declaredDistricts": "{count} जिल्लाका",
+    "declaredCountries": "{count} देशका",
+    "declaredDecision": "निर्णय: {date}",
+    "declaredRegistration": "मृत्यु दर्ता — विदेशी नागरिक",
+    "declaredMore": "सूचनाको पूर्ण विवरण",
+    "declaredBesideNote": "मृत घोषित {declared} जनाको सङ्ख्या प्राधिकरणको प्रतिवेदन ({date}) मा उल्लेखित सम्पर्कविहीन {missing} जना तथा मृत्यु {casualties} जनासँग कसरी सम्बन्धित छ भन्ने यस सूचनामा उल्लेख छैन। प्रत्येक सङ्ख्या प्राधिकरणबाट प्रकाशित भएबमोजिम नै प्रस्तुत गरिएको छ; यी सङ्ख्याहरू आपसमा जोडिएका वा समायोजन गरिएका छैनन्।"
   },
   "initiatives": {
     "title": "सरकारबाट भएका पहल",

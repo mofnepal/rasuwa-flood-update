@@ -1,0 +1,26 @@
+{
+  "note": "NDRRMA's notice that the persons missing since the Rasuwa–Bhotekoshi flood have been declared dead. Entered from the notice as supplied in English; the Nepali wording is the portal's rendering of it. The figures are shown as the notice prints them and are not added to, or netted against, the daily reports in rescue_snapshot.json. `pnpm verify` checks that the two parts sum to the total and that all three match seed/published_totals.json.",
+  "declaration": {
+    "agency": "NDRRMA",
+    "issuer_ne": "नेपाल सरकार, गृह मन्त्रालय, राष्ट्रिय विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन प्राधिकरण",
+    "issuer_en": "Government of Nepal, Ministry of Home Affairs, National Disaster Risk Reduction and Management Authority",
+    "title_ne": "रसुवा–भोटेकोशी बाढीमा सम्पर्कविहीन व्यक्तिहरू मृत घोषित",
+    "title_en": "Persons Missing in the Rasuwa–Bhotekoshi Flood Declared Dead",
+    "decision_date_ad": "2026-12-01",
+    "decision_date_bs": "२०८३ मंसिर १५",
+    "flood_date_ad": "2026-08-26",
+    "flood_date_bs": "२०८३ भदौ १०",
+    "declared_dead": 3915,
+    "nepali_nationals": 3292,
+    "nepali_districts": 48,
+    "foreign_nationals": 623,
+    "foreign_countries": 19,
+    "statement_ne": "नेपाल सरकारको मिति २०८३ मंसिर १५ (१ डिसेम्बर २०२६) को निर्णयबमोजिम, २०८३ भदौ १० (२६ अगस्ट २०२६) को बाढीपछि सम्पर्कविहीन रहेका व्यक्तिहरूलाई आधिकारिक रूपमा मृत घोषणा गरिएको छ।",
+    "statement_en": "In accordance with the Government of Nepal’s decision dated 1 December 2026 (15 Mangsir 2083), persons missing since the flood of 26 August 2026 have been officially declared dead.",
+    "registration_ne": "विदेशी नागरिकहरूको विवरण सम्बन्धित देशका राजदूतावास वा मान्यताप्राप्त कूटनीतिक नियोगमा पठाइनेछ। मृत्यु दर्ताका लागि मृतकको देशको कूटनीतिक नियोग रहेको नगरपालिकाको स्थानीय पञ्जिकाधिकारीको कार्यालयमा सम्पर्क गर्नुहोला। उक्त देशको कूटनीतिक नियोग नेपालमा नभएमा राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग रहेको नगरपालिकाको स्थानीय पञ्जिकाधिकारीको कार्यालयमा सम्पर्क गर्नुहोला।",
+    "registration_en": "Details of foreign nationals will be sent to their respective embassies or accredited diplomatic missions. To register a death, please contact the local registrar’s office in the municipality where the diplomatic mission of the deceased person’s country is located. If that country has no diplomatic mission in Nepal, please contact the local registrar’s office in the municipality where the Department of National ID and Civil Registration is located.",
+    "condolence_ne": "सम्पूर्ण शोकसन्तप्त परिवारजनप्रति गहिरो समवेदना।",
+    "condolence_en": "Our deepest condolences to all bereaved families.",
+    "original_file": null
+  }
+}

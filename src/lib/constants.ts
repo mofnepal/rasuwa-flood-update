@@ -63,6 +63,8 @@ export const SETTING_KEYS = {
   eventDate: 'event_date',
   /** Register serials that belong to foreign assistance, not to the handover list. */
   registerSerialsInForeign: 'register_serials_in_foreign',
+  /** NDRRMA's notice declaring the persons missing since the flood dead. */
+  deathDeclaration: 'death_declaration',
 } as const;
 
 export const DEFAULT_FX_USD_NPR = 150.88;

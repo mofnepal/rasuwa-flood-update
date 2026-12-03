@@ -29,6 +29,7 @@ import {
   figureNumbers,
 } from '../src/lib/action-plan';
 import { DISASTER_SLUG, SETTING_KEYS } from '../src/lib/constants';
+import { deathDeclarationSchema } from '../src/lib/rescue';
 
 const prisma = new PrismaClient();
 const ROOT = process.cwd();
@@ -446,6 +447,17 @@ async function main() {
   )[0];
   console.log(
     `  rescue reports: ${rescueReports.length} · latest ${latestRescue?.agency} ${latestRescue?.data.as_of_bs}`,
+  );
+
+  /* ---------- rescue: the declaration of the missing as dead ---------- */
+  // A notice, not a daily report: it is kept whole and beside the reports. The schema
+  // refuses it unless its two parts sum to the total it prints.
+  const { declaration: declarationSeed } = await readJson<{ declaration: unknown }>(
+    'death_declaration.json',
+  );
+  const deathDeclaration = deathDeclarationSchema.parse(declarationSeed);
+  console.log(
+    `  declared dead: ${deathDeclaration.declared_dead} · ${deathDeclaration.decision_date_bs}`,
   );
 
   /* ---------- government initiatives ---------- */
@@ -985,6 +997,7 @@ async function main() {
     ],
     [SETTING_KEYS.eventDate, { bs: '२०८३ भदौ १०', ad: '2026-08-26' }],
     [SETTING_KEYS.registerSerialsInForeign, { serials: serialsInForeign }],
+    [SETTING_KEYS.deathDeclaration, deathDeclaration as Prisma.InputJsonValue],
   ];
   for (const [key, value] of settings) {
     await prisma.setting.upsert({ where: { key }, update: { value }, create: { key, value } });

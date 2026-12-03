@@ -68,6 +68,12 @@
       "remaining_npr_printed": null
     }
   },
+  "death_declaration": {
+    "decision_date_ad": "2026-12-01",
+    "declared_dead": 3915,
+    "nepali_nationals": 3292,
+    "foreign_nationals": 623
+  },
   "action_plans": {
     "capital-market-action-plan-2083": 21,
     "economic-reform-programme-2083": 25

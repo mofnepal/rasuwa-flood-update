@@ -114,6 +114,48 @@ test('the foreign register lists the Prime Minister’s Office support beside ve
   await expect(register.locator('tbody tr')).toHaveCount(2);
 });
 
+test('the missing declared dead are shown as the notice prints them, beside the daily report', async ({
+  page,
+}) => {
+  await open(page, 'en/rescue/');
+  const notice = page.locator('#declared-dead');
+  await expect(notice.locator('h2')).toHaveText(
+    'Persons Missing in the Rasuwa–Bhotekoshi Flood Declared Dead',
+  );
+  await expect(notice).toContainText('National Disaster Risk Reduction and Management Authority');
+  await expect(notice).toContainText('1 December 2026 (15 Mangsir 2083)');
+  // 3,292 Nepali nationals + 623 foreign nationals = 3,915.
+  await expect(notice.locator('.dtotal b')).toHaveText('3,915');
+  await expect(notice.locator('.dpart b')).toHaveText(['3,292', '623']);
+  await expect(notice.locator('.dpart i')).toHaveText(['from 48 districts', 'from 19 countries']);
+  await expect(notice.locator('.registration')).toContainText(
+    'Department of National ID and Civil Registration',
+  );
+  // The notice is not added to the daily report: both stand as published.
+  await expect(notice.locator('.note')).toContainText('5,786 persons reported missing');
+  await expect(notice.locator('.note')).toContainText('1,451 deaths');
+  await expect(page.locator('.kpi', { hasText: 'Missing' }).first()).toContainText('5,786');
+  await expect(page.locator('.kpi', { hasText: 'Casualties' }).first()).toContainText('1,451');
+  // An earlier day's report stands on its own.
+  await open(page, 'en/rescue/2026-09-08/');
+  await expect(page.locator('#declared-dead')).toHaveCount(0);
+
+  // The home page carries the figures and leads to the full notice.
+  await open(page, 'ne/');
+  const home = page.locator('#declared-dead');
+  await expect(home.locator('.dtotal b')).toHaveText('३,९१५');
+  await expect(home.locator('.dpart b')).toHaveText(['३,२९२', '६२३']);
+  await expect(home).toContainText('२०८३ मंसिर १५');
+  await expect(home.locator('.registration')).toHaveCount(0);
+  await home.locator('.more a').click();
+  await expect(page).toHaveURL(/\/ne\/rescue\/#declared-dead$/);
+  await expect(page.locator('#declared-dead .registration')).toBeVisible();
+  const over = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(over).toBeLessThanOrEqual(1);
+});
+
 test('the foreign page adds up only what the Fund has verified', async ({ page }) => {
   await open(page, 'en/foreign/');
   // The named deposits are part of the total; the rest is stated, not left to be guessed.

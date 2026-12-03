@@ -15,6 +15,8 @@ import { KpiTile } from '@/components/KpiTile';
 import { Card, EmptyState, Note, SectionHeader, SourceChip } from '@/components/ui';
 import { ChartFrame } from '@/components/charts/ChartFrame';
 import { HBar, VBar } from '@/components/charts/lazy';
+import { DeathDeclarationCard } from '@/components/DeathDeclarationCard';
+import { getDeathDeclaration } from '@/lib/death-declaration';
 import { LiveEmbed } from './LiveEmbed';
 import { DistrictTable, type DistrictRow } from './DistrictTable';
 
@@ -61,6 +63,8 @@ export async function RescueView({ locale, date }: { locale: Locale; date?: stri
   const policeReport = reports.find((report) => report.agency === 'NEPAL_POLICE');
 
   const ndrrma = (selected?.data ?? null) as NdrrmaReport | null;
+  // The declaration stands with the latest report, not with an earlier day's page.
+  const declaration = date ? null : await getDeathDeclaration();
   const police = (policeReport?.data ?? null) as PoliceReport | null;
 
   const portals = [
@@ -148,6 +152,24 @@ export async function RescueView({ locale, date }: { locale: Locale; date?: stri
           ))}
         </div>
       </section>
+
+      {declaration ? (
+        <DeathDeclarationCard
+          declaration={declaration}
+          locale={locale}
+          full
+          beside={
+            ndrrma && selected
+              ? {
+                  missing: ndrrma.missing_total_approx,
+                  casualties: ndrrma.human_casualties,
+                  report_at: selected.report_at,
+                  report_at_bs: selected.report_at_bs,
+                }
+              : null
+          }
+        />
+      ) : null}
 
       {ndrrma && selected ? (
         <>

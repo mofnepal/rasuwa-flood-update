@@ -123,7 +123,42 @@ export const policeSchema = z.object({
   dna: z.object({ deceased: z.number(), relatives: z.number(), total: z.number() }),
 });
 
+/**
+ * NDRRMA's notice that the persons missing since the flood have been declared dead.
+ * It is a declaration, not a daily report: it prints one total and its two parts,
+ * and says nothing of the bodies recovered or of the earlier count of the missing,
+ * so the portal shows it beside the daily reports and adds it to none of them.
+ */
+export const deathDeclarationSchema = z
+  .object({
+    agency: z.literal('NDRRMA'),
+    issuer_ne: z.string(),
+    issuer_en: z.string(),
+    title_ne: z.string(),
+    title_en: z.string(),
+    decision_date_ad: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    decision_date_bs: z.string(),
+    flood_date_ad: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    flood_date_bs: z.string(),
+    declared_dead: z.number().int().positive(),
+    nepali_nationals: z.number().int().nonnegative(),
+    nepali_districts: z.number().int().positive(),
+    foreign_nationals: z.number().int().nonnegative(),
+    foreign_countries: z.number().int().positive(),
+    statement_ne: z.string(),
+    statement_en: z.string(),
+    registration_ne: z.string(),
+    registration_en: z.string(),
+    condolence_ne: z.string(),
+    condolence_en: z.string(),
+    original_file: z.string().nullable(),
+  })
+  .refine((d) => d.nepali_nationals + d.foreign_nationals === d.declared_dead, {
+    message: 'Nepali and foreign nationals must sum to the number declared dead',
+  });
+
 export type NdrrmaReport = z.infer<typeof ndrrmaSchema>;
+export type DeathDeclaration = z.infer<typeof deathDeclarationSchema>;
 export type PoliceReport = z.infer<typeof policeSchema>;
 
 /** Districts nearest the breach; everything else is downstream. */

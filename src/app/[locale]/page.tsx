@@ -25,6 +25,8 @@ import {
 } from '@/lib/format';
 import { pick } from '@/lib/i18n-helpers';
 import { breakdownLabel, districtName } from '@/lib/rescue';
+import { getDeathDeclaration } from '@/lib/death-declaration';
+import { DeathDeclarationCard } from '@/components/DeathDeclarationCard';
 import {
   actionPlanSchema,
   actionsByAgency,
@@ -121,6 +123,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const planNextDate = planNext ? deadlineDate(planNext.actions[0]!.deadline) : null;
 
   const ndrrma = (rescueReport?.data ?? null) as NdrrmaData | null;
+  const declaration = await getDeathDeclaration();
 
   const donutSlices = [
     { name: 'NCHL', value: nchl?.total_npr ?? 0 },
@@ -498,6 +501,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </Card>
       </section>
+
+      {/* ── the missing declared dead ────────────────────────────────────── */}
+      {declaration ? (
+        <DeathDeclarationCard
+          declaration={declaration}
+          locale={locale}
+          beside={
+            ndrrma && rescueReport
+              ? {
+                  missing: ndrrma.missing_total_approx,
+                  casualties: ndrrma.human_casualties,
+                  report_at: rescueReport.report_at,
+                  report_at_bs: rescueReport.report_at_bs,
+                }
+              : null
+          }
+        />
+      ) : null}
 
       {/* ── rescue snapshot ──────────────────────────────────────────────── */}
       {ndrrma ? (

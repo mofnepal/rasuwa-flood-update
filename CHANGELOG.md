@@ -4,6 +4,29 @@ All notable changes to रसुवा–भोटेकोशी बाढी �
 
 ## [Unreleased]
 
+### Data — the persons missing since the flood declared dead
+
+- **NDRRMA's notice "Persons Missing in the Rasuwa–Bhotekoshi Flood Declared Dead"** is
+  loaded: in accordance with the Government of Nepal's decision of 1 December 2026
+  (2083 Mangsir 15), the persons missing since the flood of 26 August 2026 have been
+  officially declared dead — **3,915**, of whom **3,292 Nepali nationals from 48
+  districts** and **623 foreign nationals from 19 countries**. 3,292 + 623 = 3,915
+  exactly. The notice's guidance on registering the death of a foreign national and its
+  condolence line are carried whole.
+- It is shown at the head of the Rescue & Relief page and, in brief, on the home page.
+  It is a declaration, not a daily report, so it stands beside the latest NDRRMA report
+  and is added to none of its figures.
+- Stated, not corrected: the notice does not relate its 3,915 to the 5,786 persons
+  reported missing or the 1,451 deaths in the report of Asoj 4 (20 September 2026) —
+  1,871 fewer than the missing then reported; foreign nationals 636 missing then, 623
+  declared dead. Both documents are shown as published, with a note saying so. The
+  earlier reports already said their missing figure could include unidentified bodies,
+  rescued persons and duplicate entries, and was subject to change.
+- The notice was supplied in English as an image, so it has no downloadable original;
+  the Nepali wording is the portal's rendering of it.
+- `pnpm verify` gains four checks (the two parts sum to the total; total and parts match
+  `seed/published_totals.json`) and records the comparison with the daily report as notes.
+
 ### Fixed — the foreign assistance page adds up only what the Fund has verified
 
 A reader asked why "Total USD" (29,905,396) is larger than the four named deposits

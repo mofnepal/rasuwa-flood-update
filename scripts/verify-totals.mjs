@@ -629,6 +629,48 @@ for (const plan of plans) {
 }
 if (plans.length === 0) console.log('  (no action plan published)');
 
+// ── the declaration of the missing as dead ──────────────────────────────────
+console.log('\nDECLARED DEAD — the notice against its own parts and its printed figures');
+const declarationSetting = await p.setting.findUnique({ where: { key: 'death_declaration' } });
+const declaration = declarationSetting?.value ?? null;
+if (declaration) {
+  const printedDeclaration = printed.death_declaration ?? {};
+  check(
+    'Nepali and foreign nationals sum to the number declared dead',
+    declaration.nepali_nationals + declaration.foreign_nationals,
+    declaration.declared_dead,
+  );
+  check(
+    'declared dead, as the notice prints it',
+    declaration.declared_dead,
+    printedDeclaration.declared_dead ?? NaN,
+  );
+  check(
+    'Nepali nationals, as the notice prints it',
+    declaration.nepali_nationals,
+    printedDeclaration.nepali_nationals ?? NaN,
+  );
+  check(
+    'foreign nationals, as the notice prints it',
+    declaration.foreign_nationals,
+    printedDeclaration.foreign_nationals ?? NaN,
+  );
+  const latestDaily = reports.find((r) => r.agency === 'NDRRMA');
+  if (latestDaily) {
+    const day = latestDaily.report_at.toISOString().slice(0, 10);
+    note(
+      `declared dead ${declaration.declared_dead} (decision of ${declaration.decision_date_ad}) is shown beside, and not added to, the NDRRMA report of ${day}: missing ${latestDaily.data.missing_total_approx}, deaths ${latestDaily.data.human_casualties}. The notice does not relate the figures; missing − declared dead = ${latestDaily.data.missing_total_approx - declaration.declared_dead}`,
+    );
+    const foreignMissing =
+      latestDaily.data.missing_breakdown['Foreign nationals'] ??
+      latestDaily.data.missing_breakdown['Foreign tourists'];
+    if (foreignMissing != null)
+      note(
+        `foreign nationals: ${foreignMissing} reported missing on ${day}, ${declaration.foreign_nationals} declared dead`,
+      );
+  }
+} else console.log('  (no declaration loaded)');
+
 // ── cross-agency ────────────────────────────────────────────────────────────
 console.log('\nCROSS-AGENCY');
 // The two agencies' figures are only comparable for the same day: a later report
