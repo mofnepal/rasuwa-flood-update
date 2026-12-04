@@ -3,7 +3,7 @@ import { prisma } from '@/lib/db';
 import { requireRole } from '@/lib/permissions';
 import { getTotals } from '@/lib/totals';
 import { ENTITY_LABELS, statusCounts, type Entity } from '@/lib/workflow';
-import { formatAsOf, formatNPR, formatNumber, formatUSD } from '@/lib/format';
+import { formatAsOf, formatNPR, formatNumber, formatUpdated, formatUSD } from '@/lib/format';
 import { RegenerateButton } from './RegenerateButton';
 
 const ENTITIES = Object.keys(ENTITY_LABELS) as Entity[];
@@ -105,7 +105,9 @@ export default async function AdminDashboard({
             <b>अन्तिम सार्वजनिक अद्यावधिक · Last public update</b>
           </div>
           <div className="v" style={{ fontSize: 19 }}>
-            {totals.last_public_update ? formatAsOf(totals.last_public_update, 'en') : '—'}
+            {totals.last_public_update
+              ? formatUpdated(totals.last_public_update, totals.last_public_update_date_only, 'en')
+              : '—'}
           </div>
           <div className="s">
             <RegenerateButton />

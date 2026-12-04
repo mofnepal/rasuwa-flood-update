@@ -237,6 +237,17 @@ export function formatAsOf(value: Date | string, locale: Locale): string {
 }
 
 /**
+ * The portal's "updated" stamp. A source that carries a date and no time — a notice
+ * dated by a decision — is stamped with its date alone, so no hour is invented for it.
+ */
+export function formatUpdated(value: Date | string, dateOnly: boolean, locale: Locale): string {
+  if (!dateOnly) return formatAsOf(value, locale);
+  const date = typeof value === 'string' ? new Date(value) : value;
+  if (Number.isNaN(date.getTime())) return '';
+  return bsDate(date, null, locale);
+}
+
+/**
  * Reads a number written the way the source documents write it —
  * "2,11,76,39,003", "1,409,503,106.84", "४,२६,३५,६५,१७४", "रु. 30,00,000".
  */

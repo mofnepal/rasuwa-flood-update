@@ -142,6 +142,7 @@ export default async function LocaleLayout({
           <SiteHeader />
           <Ticker
             updatedAt={totals?.last_public_update ?? null}
+            updatedDateOnly={totals?.last_public_update_date_only ?? false}
             eventDateAd={disaster?.event_date_ad.toISOString() ?? ''}
             eventDateBs={disaster?.event_date_bs ?? ''}
           />
@@ -150,6 +151,7 @@ export default async function LocaleLayout({
           </main>
           <SiteFooter
             updatedAt={totals?.last_public_update ?? null}
+            updatedDateOnly={totals?.last_public_update_date_only ?? false}
             ministry={reference.ministry}
           />
         </NextIntlClientProvider>

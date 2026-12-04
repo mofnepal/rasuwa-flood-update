@@ -1,16 +1,22 @@
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Icon } from './Icon';
 import { Clock } from './Clock';
-import { formatAsOf, bsDate, type Locale } from '@/lib/format';
+import { formatUpdated, bsDate, type Locale } from '@/lib/format';
 
 interface TickerProps {
   updatedAt: string | null;
+  updatedDateOnly?: boolean;
   eventDateAd: string;
   eventDateBs: string;
 }
 
 /** The LIVE line under the navigation: last-updated time and the source list. */
-export async function Ticker({ updatedAt, eventDateAd, eventDateBs }: TickerProps) {
+export async function Ticker({
+  updatedAt,
+  updatedDateOnly = false,
+  eventDateAd,
+  eventDateBs,
+}: TickerProps) {
   const t = await getTranslations('site');
   const locale = (await getLocale()) as Locale;
 
@@ -24,7 +30,8 @@ export async function Ticker({ updatedAt, eventDateAd, eventDateBs }: TickerProp
         <Clock />
         {updatedAt && (
           <span>
-            <Icon name="clock" /> {t('updated')}: {formatAsOf(updatedAt, locale)}
+            <Icon name="clock" /> {t('updated')}:{' '}
+            {formatUpdated(updatedAt, updatedDateOnly, locale)}
           </span>
         )}
         <span className="sep" aria-hidden="true">

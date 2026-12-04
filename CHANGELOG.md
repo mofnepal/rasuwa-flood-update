@@ -26,6 +26,12 @@ All notable changes to रसुवा–भोटेकोशी बाढी �
   the Nepali wording is the portal's rendering of it.
 - `pnpm verify` gains four checks (the two parts sum to the total; total and parts match
   `seed/published_totals.json`) and records the comparison with the daily report as notes.
+- **The portal's "Updated" stamp moves to 2083 Mangsir 15 · 1 December 2026**, the date
+  of the decision the notice reports — in the header, the home page, the footer and the
+  share images. The notice gives a date and no time, so the stamp shows the date alone;
+  no hour is invented for it. The home page's table of sources gains a row for the
+  notice. Each money figure keeps its own cut-off (NCHL 27 October, Fonepay 26 October,
+  fund status 26 October 2026).
 
 ### Fixed — the foreign assistance page adds up only what the Fund has verified
 

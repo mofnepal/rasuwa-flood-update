@@ -156,6 +156,24 @@ test('the missing declared dead are shown as the notice prints them, beside the 
   expect(over).toBeLessThanOrEqual(1);
 });
 
+test('the Updated stamp carries the date of the newest source, and no hour the source does not give', async ({
+  page,
+}) => {
+  // The newest source is the notice of 1 December 2026, which is dated and not timed.
+  await open(page, 'en/');
+  const hero = page.locator('.hero .asof');
+  await expect(hero).toContainText('Updated: Mangsir 15, 2083 · 1 Dec 2026');
+  await expect(hero).not.toContainText(/\d{1,2}:\d{2}/);
+  await expect(page.locator('.hero .asof')).not.toContainText('27 Oct');
+  // The table of sources names the notice, so the date can be traced.
+  const sources = page.locator('table.tbl', { hasText: 'Declared Dead' });
+  await expect(sources.locator('tr', { hasText: 'Declared Dead' })).toContainText('1 Dec 2026');
+  // The money keeps its own cut-off.
+  await expect(sources.locator('tr', { hasText: 'NCHL' }).first()).toContainText('27 Oct 2026');
+  await open(page, 'ne/rescue/');
+  await expect(page.locator('body')).toContainText('अद्यावधिक: २०८३ मंसिर १५ · 1 Dec 2026');
+});
+
 test('the foreign page adds up only what the Fund has verified', async ({ page }) => {
   await open(page, 'en/foreign/');
   // The named deposits are part of the total; the rest is stated, not left to be guessed.

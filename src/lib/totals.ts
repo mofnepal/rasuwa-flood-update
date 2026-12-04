@@ -136,6 +136,8 @@ export interface PortalTotals {
   /** Cut-off time per source, printed beneath every combined figure. */
   cut_offs: { key: string; label_ne: string; label_en: string; as_of: string | null }[];
   last_public_update: string | null;
+  /** True where the newest source carries a date and no time; the stamp then shows no hour. */
+  last_public_update_date_only: boolean;
 }
 
 async function fxRate(): Promise<number> {
@@ -483,6 +485,8 @@ async function computeTotals(): Promise<PortalTotals | null> {
     grand_total_npr,
     cut_offs,
     last_public_update: (lastUpdateSetting?.value as { at?: string } | null)?.at ?? null,
+    last_public_update_date_only:
+      (lastUpdateSetting?.value as { date_only?: boolean } | null)?.date_only === true,
   };
 }
 

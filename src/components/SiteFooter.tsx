@@ -2,12 +2,13 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { NAV } from '@/lib/nav';
 import { BASE_PATH, OFFICIAL_LINKS, SHOW_DOWNLOADS, STATIC_EXPORT } from '@/lib/constants';
-import { formatAsOf, toNepaliDigits, type Locale } from '@/lib/format';
+import { formatUpdated, toNepaliDigits, type Locale } from '@/lib/format';
 import { Icon } from './Icon';
 import { PrintButton } from './PrintButton';
 
 interface SiteFooterProps {
   updatedAt: string | null;
+  updatedDateOnly?: boolean;
   ministry: {
     address_ne: string;
     address_en: string;
@@ -16,7 +17,11 @@ interface SiteFooterProps {
   };
 }
 
-export async function SiteFooter({ updatedAt, ministry }: SiteFooterProps) {
+export async function SiteFooter({
+  updatedAt,
+  updatedDateOnly = false,
+  ministry,
+}: SiteFooterProps) {
   const t = await getTranslations('site');
   const tn = await getTranslations('nav');
   const locale = (await getLocale()) as Locale;
@@ -108,13 +113,13 @@ export async function SiteFooter({ updatedAt, ministry }: SiteFooterProps) {
 
         <div className="copy">
           <span>
-            {t('printedOn')}: {updatedAt ? formatAsOf(updatedAt, locale) : '—'}
+            {t('printedOn')}: {updatedAt ? formatUpdated(updatedAt, updatedDateOnly, locale) : '—'}
           </span>
           <span>
             © {year} {t('copyright')}
           </span>
           <span>
-            {t('lastUpdated')} {updatedAt ? formatAsOf(updatedAt, locale) : '—'}
+            {t('lastUpdated')} {updatedAt ? formatUpdated(updatedAt, updatedDateOnly, locale) : '—'}
           </span>
           {/* The source list sits at the foot of every page, under the figures it backs. */}
           <span className="src">{t('sources')}</span>

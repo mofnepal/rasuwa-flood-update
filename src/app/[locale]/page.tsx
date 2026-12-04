@@ -15,6 +15,7 @@ import {
 import {
   bsDate,
   formatAsOf,
+  formatUpdated,
   formatKharba,
   formatNPR,
   formatNumber,
@@ -141,7 +142,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div>
           <div className="asof">
             <Icon name="clock" /> {ts('updated')}:{' '}
-            {totals.last_public_update ? formatAsOf(totals.last_public_update, locale) : '—'}{' '}
+            {totals.last_public_update
+              ? formatUpdated(
+                  totals.last_public_update,
+                  totals.last_public_update_date_only,
+                  locale,
+                )
+              : '—'}{' '}
             <SourceChip>{t('asOfAllSources')}</SourceChip>
           </div>
           <h1>{t('headline')}</h1>
@@ -387,6 +394,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <td>{bsDate(rescueReport.report_at, rescueReport.report_at_bs, locale)}</td>
                   <td className="amt">—</td>
                   <td>{t('refreshDaily')}</td>
+                </tr>
+              ) : null}
+              {declaration ? (
+                <tr>
+                  <td className="nm">NDRRMA</td>
+                  <td>{pick(locale, declaration.title_ne, declaration.title_en)}</td>
+                  <td>
+                    {bsDate(
+                      `${declaration.decision_date_ad}T00:00:00+05:45`,
+                      declaration.decision_date_bs,
+                      locale,
+                    )}
+                  </td>
+                  <td className="amt">—</td>
+                  <td>{t('refreshPerEvent')}</td>
                 </tr>
               ) : null}
             </tbody>

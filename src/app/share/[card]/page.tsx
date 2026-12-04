@@ -3,7 +3,7 @@ import { getTotals } from '@/lib/totals';
 import { CARD_SIZE, CARD_TITLES, cardHeadline, parseCardName } from '@/lib/share-card';
 import { FONT_FACE_CSS } from '@/lib/fonts';
 import { BASE_PATH, PALETTE, SITE_URL, STATIC_EXPORT } from '@/lib/constants';
-import { formatAsOf } from '@/lib/format';
+import { formatUpdated } from '@/lib/format';
 
 /**
  * Rendered at request time on the ministry's server: the portal must never ship a
@@ -30,7 +30,7 @@ export default async function ShareCardPage({ params }: { params: Promise<{ card
   const totals = await getTotals();
   const headline = await cardHeadline(key, totals, locale);
   const updated = totals?.last_public_update
-    ? `${locale === 'ne' ? 'अद्यावधिक' : 'Updated'}: ${formatAsOf(totals.last_public_update, locale)}`
+    ? `${locale === 'ne' ? 'अद्यावधिक' : 'Updated'}: ${formatUpdated(totals.last_public_update, totals.last_public_update_date_only, locale)}`
     : null;
 
   return (

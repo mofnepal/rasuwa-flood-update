@@ -983,17 +983,21 @@ async function main() {
     ],
     // The newest published source, so the ticker never claims to be fresher
     // than the most recent thing the ministry has actually released.
+    // The declaration carries the date of the decision and no time, so where it is the
+    // newest source the stamp shows that date alone.
     [
       SETTING_KEYS.lastPublicUpdate,
-      {
-        at: [
-          ...channels.map((c) => c.snapshot_at as Date),
-          ...statementsByDate.map((st) => new Date(st.as_of_ad)),
-          ...rescueReports.map((r) => new Date(r.data.as_of)),
-        ]
-          .sort((a, b) => b.getTime() - a.getTime())[0]!
-          .toISOString(),
-      },
+      (() => {
+        const newest = [
+          ...channels.map((c) => ({ at: c.snapshot_at as Date, date_only: false })),
+          ...statementsByDate.map((st) => ({ at: new Date(st.as_of_ad), date_only: false })),
+          ...rescueReports.map((r) => ({ at: new Date(r.data.as_of), date_only: false })),
+          { at: npt(deathDeclaration.decision_date_ad), date_only: true },
+        ].sort(
+          (a, b) => b.at.getTime() - a.at.getTime() || Number(a.date_only) - Number(b.date_only),
+        )[0]!;
+        return { at: newest.at.toISOString(), date_only: newest.date_only };
+      })(),
     ],
     [SETTING_KEYS.eventDate, { bs: '२०८३ भदौ १०', ad: '2026-08-26' }],
     [SETTING_KEYS.registerSerialsInForeign, { serials: serialsInForeign }],
